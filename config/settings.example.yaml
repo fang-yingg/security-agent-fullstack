@@ -1,0 +1,56 @@
+# ====== 通用网络安全智能体 - 全局配置模板 ======
+# 复制为 config/settings.yaml 后修改
+# 命令行: copy config\settings.example.yaml config\settings.yaml
+#
+# RUN_MODE 运行模式 (环境变量 RUN_MODE):
+#   mock  - 全仿真模式 (默认): 仿真日志 + 仿真LLM + 仿真执行
+#   semi  - 半自动模式: 变更动作仅审计，巡检/监控执行只读安全命令
+#   prod  - 生产模式: 真实日志采集 + 真实LLM + 真实防火墙命令
+
+# 服务端口
+BACKEND_PORT: 8000
+
+# ====== 大模型配置 (兼容 OpenAI / DeepSeek / 千问 / 本地模型) ======
+# 无 API 也可运行, 默认走仿真 (SIMULATE_LLM=true)
+LLM_API_KEY: "<YOUR_LLM_API_KEY>"          # 各平台申请的 API Key
+LLM_BASE_URL: "https://api.openai.com/v1"   # API 地址
+LLM_MODEL_NAME: "gpt-3.5-turbo"             # 模型名称
+LLM_PROVIDER_TYPE: "openai"                 # openai | deepseek | qwen | custom
+SIMULATE_LLM: true                          # true=内置仿真, false=真实API
+
+# 各平台配置参考:
+# OpenAI:   LLM_BASE_URL="https://api.openai.com/v1"        LLM_MODEL_NAME="gpt-4o"
+# DeepSeek: LLM_BASE_URL="https://api.deepseek.com/v1"      LLM_MODEL_NAME="deepseek-chat"
+# 千问:     LLM_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"  LLM_MODEL_NAME="qwen-turbo"
+# Ollama:   LLM_BASE_URL="http://localhost:11434/v1"        LLM_MODEL_NAME="llama3"
+# 本地微调: LLM_BASE_URL="http://localhost:8010/v1"         LLM_MODEL_NAME="qwen2-1.5b-security"
+#           (需先启动 vLLM: docker compose -f deploy/llm/docker-compose.llm.yml up -d)
+#           LLM_PROVIDER_TYPE="custom"  SIMULATE_LLM=false  LLM_API_KEY="not-needed"
+
+# 路径配置(全部使用相对路径, 便于跨平台)
+DB_PATH: "./db/security.db"
+MODEL_PATH: "./model/"
+SAMPLE_PATH: "./sample_data/"
+REPORT_PATH: "./report/"
+
+# 业务参数
+EXEC_TIMEOUT_SECONDS: 30.0  # 真实执行周期总超时（秒，必须为有限正数）
+ROLLBACK_WINDOW_SECONDS: 30  # 防火墙规则允许撤销的窗口（秒，必须为正整数）
+EXEC_MAX_ATTEMPTS: 2        # 每周期真实变更尝试次数（仅允许 1 或 2）
+EVOLVE_TRAIN_THRESHOLD: 50   # 进化触发所需样本阈值
+EVOLVE_MIN_TRAIN_SAMPLES: 5  # 任意训练所需的最低样本数
+EVOLVE_DAILY_TRAIN_TIME: "02:00"  # 每日训练时间（HH:MM）
+EVOLVE_SCHEDULER_CHECK_INTERVAL_SECONDS: 2.0  # 兜底检查周期（0, 2] 秒
+LOG_GEN_INTERVAL_MIN: 8      # 仿真日志生成最小间隔(秒)
+LOG_GEN_INTERVAL_MAX: 15     # 仿真日志生成最大间隔(秒)
+
+# ====== LLM Provider API Keys 持久化存储 ======
+# 各 Provider 的 API Key 持久化保存, 测试控制台切换时自动读取/更新
+LLM_PROVIDER_KEYS:
+  local: "local"
+  deepseek: ""
+  openai: ""
+  qwen: ""
+
+# ====== Admin 接口鉴权 ======
+ADMIN_API_KEY: "sk-admin-local"

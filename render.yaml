@@ -1,0 +1,17 @@
+# Render.com 一键部署配置
+# 部署链接: https://render.com/deploy?repo=https://github.com/fang-yingg/security-agent-fullstack
+services:
+  - type: web
+    name: security-agent
+    runtime: docker
+    dockerfilePath: ./Dockerfile.fullstack
+    plan: free
+    envVars:
+      - key: RUN_MODE
+        value: mock
+      - key: SIMULATE_LLM
+        value: "true"
+      - key: ADMIN_API_KEY
+        value: sk-admin-local
+    healthCheckPath: /api/health
+    autoDeploy: true

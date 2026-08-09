@@ -1,0 +1,16 @@
+{
+  "security_sft": {
+    "file_name": "security_sft.json",
+    "file_sha1": null,
+    "columns": {
+      "prompt": "conversations",
+      "system": "system"
+    },
+    "tags": {
+      "role_tag": "from",
+      "content_tag": "value",
+      "user_tag": "human",
+      "assistant_tag": "gpt"
+    }
+  }
+}

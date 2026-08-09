@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 测试产物
+.coverage
+.pytest_cache/
+htmlcov/
+
+# 运行期数据(用 docker volume 持久化)
+db/
+model/
+report/
+sample_data/
+
+# 训练中间产物 (LoRA adapter, 不入仓库)
+saves/
+
+# 第三方训练框架 (LLaMA-Factory, 单独克隆, 不入仓库)
+LLaMA-Factory/
+
+# 训练数据集(体积过大, 单独走下载脚本)
+data/datasets/
+data/processed/
+
+# 发布归档
+release/
+
+# 运行期评估结果 (临时产物)
+eval_result.json
+
+# HTML 报告产物 (含字体/JS 库, 不入仓库)
+llm-training-deployment-guide/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+
+# 前端
+frontend/node_modules/
+frontend/dist/
+
+# 配置(本地配置不提交, 只提交 example 模板)
+config/settings.yaml
+
+AGENTS.md
+.superpowers/
+.agents/
+
+# Trae 工具生成的分享包(临时文件)
+.trae-html-share-packages/

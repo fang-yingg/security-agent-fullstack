@@ -1,0 +1,6 @@
+services:
+  backend:
+    environment:
+      - RUN_MODE=prod
+    cap_add:
+      - NET_ADMIN

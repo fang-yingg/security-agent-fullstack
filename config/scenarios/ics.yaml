@@ -1,0 +1,71 @@
+# ====== 场景: 小型工控环境 (Small ICS/SCADA) ======
+# 适用环境: 工业控制系统, OT网络, PLC/SCADA/HMI设备
+# 威胁特征: 协议异常, 未授权访问, 恶意指令注入, 网络隔离突破
+# 处置策略: 极高灵敏度, 保守处置(避免影响生产连续性), 仅记录+告警为主
+#
+# 使用方式: SETTINGS_FILE=config/scenarios/ics.yaml
+
+# 服务端口
+BACKEND_PORT: 8000
+
+# ====== 大模型配置 ======
+LLM_API_KEY: ""
+LLM_BASE_URL: "https://api.deepseek.com/v1"
+LLM_MODEL_NAME: "deepseek-chat"
+LLM_PROVIDER_TYPE: "deepseek"
+SIMULATE_LLM: true
+
+# 路径配置
+DB_PATH: "./db/security.db"
+MODEL_PATH: "./model/"
+SAMPLE_PATH: "./sample_data/"
+REPORT_PATH: "./report/"
+
+# ====== 场景特化参数 ======
+# 工控环境: 执行超时长(需人工确认), 撤销窗口长(便于追溯)
+EXEC_TIMEOUT_SECONDS: 60.0
+ROLLBACK_WINDOW_SECONDS: 120
+EXEC_MAX_ATTEMPTS: 1
+# 工控环境: 样本积累慢, 阈值高
+EVOLVE_TRAIN_THRESHOLD: 30
+EVOLVE_MIN_TRAIN_SAMPLES: 5
+EVOLVE_DAILY_TRAIN_TIME: "00:00"
+EVOLVE_SCHEDULER_CHECK_INTERVAL_SECONDS: 2.0
+# 工控环境: 日志生成频率低(工控网络流量相对稳定)
+LOG_GEN_INTERVAL_MIN: 15
+LOG_GEN_INTERVAL_MAX: 30
+
+# ====== 场景元信息 ======
+SCENARIO:
+  name: "小型工控环境"
+  description: "工业控制系统, 侧重协议异常检测与生产连续性保障"
+  network_type: "ics"
+  # 工控环境信任网段: OT网络隔离区
+  trusted_subnets:
+    - "192.168.100.0/24"
+    - "10.10.0.0/16"
+  # 监控重点资产: PLC/SCADA/HMI/工程师站
+  protected_assets:
+    - "192.168.100.1"   # SCADA服务器
+    - "192.168.100.10"  # HMI人机界面
+    - "192.168.100.20"  # PLC控制器
+    - "192.168.100.50"  # 工程师站
+  # 工控环境特有威胁类型
+  focus_threats:
+    - "异常登录"
+    - "端口扫描"
+    - "恶意外联"
+    - "命令注入"
+    - "权限提升"
+    - "横向移动"
+  # 灵敏度: 极高 (工控安全事件影响生产)
+  sensitivity: "critical"
+  # 处置策略: 仅记录告警, 不自动阻断(避免影响生产)
+  default_action: "alert_only"
+  # 工控协议白名单 (正常工控通信)
+  allowed_protocols:
+    - "modbus"
+    - "opcua"
+    - "s7comm"
+    - "dnp3"
+    - "iec104"

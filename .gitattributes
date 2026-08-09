@@ -1,0 +1,2 @@
+deploy/scripts/setup.sh text eol=lf
+deploy/scripts/setup.ps1 text eol=crlf

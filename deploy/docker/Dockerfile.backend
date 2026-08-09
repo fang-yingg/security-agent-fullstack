@@ -1,0 +1,59 @@
+# ===== 通用网络安全智能体 - 后端镜像 =====
+FROM python:3.11-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_DEFAULT_TIMEOUT=300 \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8
+
+WORKDIR /opt/security-agent
+
+# 安装生产防火墙依赖 + curl (用于下载大文件)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends iptables curl \
+    && apt-get clean
+
+# Python 包索引可在构建时通过 --build-arg 覆盖
+ARG PYPI_INDEX_URL=https://pypi.org/simple
+
+# 安装依赖 (基础包)
+RUN pip install --no-cache-dir --index-url "$PYPI_INDEX_URL" \
+    fastapi==0.115.6 uvicorn==0.34.0 pyyaml==6.0.1 \
+    joblib==1.3.2 scikit-learn==1.3.0 openai==1.8.0 requests==2.31.0 \
+    numpy==1.26.0 pandas==2.1.4 gunicorn==21.2.0
+# PyTorch (DQN 模块, CPU 版 ~200MB; 后续如需 GPU 可改 cu121 索引)
+RUN pip install --no-cache-dir --index-url "$PYPI_INDEX_URL" \
+        torch --index-url https://download.pytorch.org/whl/cpu \
+    && python -c "import torch; print('PyTorch:', torch.__version__)"
+
+# WebSocket 支持库 (uvicorn 处理 WebSocket 升级必需)
+RUN pip install --no-cache-dir --index-url "$PYPI_INDEX_URL" websockets==12.0
+
+# LangChain 编排框架 (LLM 统一接口, 项目书技术栈)
+RUN pip install --no-cache-dir --index-url "$PYPI_INDEX_URL" \
+    langchain>=0.1.0 langchain-openai>=0.1.0
+
+# 拷贝源码
+COPY . /opt/security-agent/
+
+# 数据目录
+RUN mkdir -p /opt/security-agent/db /opt/security-agent/model /opt/security-agent/sample_data /opt/security-agent/report /var/log/security-agent
+
+# 启动脚本
+RUN printf '%s\n' \
+    '#!/bin/bash' \
+    'set -e' \
+    'echo "[1/2] 初始化数据库..."' \
+    'python -c "from backend.core.database import init_db; init_db()"' \
+    'echo "[2/2] 启动 FastAPI 服务..."' \
+    'exec uvicorn backend.main:app --host 0.0.0.0 --port 8000' \
+    > /opt/security-agent/entrypoint.sh \
+    && chmod +x /opt/security-agent/entrypoint.sh
+
+EXPOSE 8000
+
+CMD ["/opt/security-agent/entrypoint.sh"]

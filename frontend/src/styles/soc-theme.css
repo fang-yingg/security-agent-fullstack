@@ -1,0 +1,108 @@
+/* ============================================
+   SecurityAgent SOC — Deep Space Blue Command
+   深空蓝指挥台 · 网络安全智能体大屏主题
+   ============================================ */
+
+:root {
+  --brand-primary: #0ea5e9;
+  --brand-primary-hover: #0284c7;
+  --brand-primary-active: #0369a1;
+  --brand-primary-soft: rgba(14, 165, 233, 0.12);
+  --brand-primary-tint-1: rgba(14, 165, 233, 0.08);
+  --brand-primary-tint-2: rgba(14, 165, 233, 0.16);
+  --brand-primary-tint-3: rgba(14, 165, 233, 0.24);
+
+  --bg-base: #080d1a;
+  --bg-surface: #0f1525;
+  --bg-surface-2: #131b30;
+  --bg-surface-3: #182139;
+  --bg-elevated: #1a2440;
+  --bg-hover: #1e2a4a;
+
+  --border-subtle: #1a2540;
+  --border-default: #233047;
+  --border-strong: #2d3d5c;
+  --border-focus: #0ea5e9;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #a3b1c6;
+  --text-muted: #6b7a90;
+  --text-disabled: #4a5670;
+
+  --state-success: #22c55e;
+  --state-success-soft: rgba(34, 197, 94, 0.12);
+  --state-warning: #f59e0b;
+  --state-warning-soft: rgba(245, 158, 11, 0.12);
+  --state-error: #ef4444;
+  --state-error-soft: rgba(239, 68, 68, 0.12);
+  --state-info: #3b82f6;
+  --state-info-soft: rgba(59, 130, 246, 0.12);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --font-sans: "Noto Sans SC", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "Consolas", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 9999px; }
+
+/* ---- Reusable Component Classes ---- */
+
+.soc-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.soc-panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.soc-panel-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+
+.soc-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: var(--radius-sm);
+  font-size: 11px; font-weight: 600; font-family: var(--font-mono);
+}
+.soc-badge-danger { background: var(--state-error-soft); color: var(--state-error); }
+.soc-badge-warning { background: var(--state-warning-soft); color: var(--state-warning); }
+.soc-badge-success { background: var(--state-success-soft); color: var(--state-success); }
+.soc-badge-info { background: var(--state-info-soft); color: var(--state-info); }
+
+.soc-dot { width: 6px; height: 6px; border-radius: 9999px; display: inline-block; }
+.soc-dot-live { background: var(--state-success); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15); }
+
+.soc-kpi { font-family: var(--font-mono); font-size: 36px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.soc-label { font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.soc-data { font-family: var(--font-mono); font-size: 13px; font-weight: 500; }
+.font-mono { font-family: var(--font-mono); }
+
+/* ---- Pulse Animation ---- */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+.soc-pulse { animation: pulse-ring 2s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .soc-pulse { animation: none; }
+}

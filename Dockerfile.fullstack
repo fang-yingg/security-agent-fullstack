@@ -1,0 +1,53 @@
+# ===== 通用网络安全智能体 - 全栈一体部署 Dockerfile =====
+# 多阶段构建: Stage 1 构建前端, Stage 2 运行后端+静态前端
+
+# ---------- Stage 1: 构建前端 ----------
+FROM node:20-slim AS frontend-builder
+
+WORKDIR /app/frontend
+
+# 先拷贝 package 文件利用 Docker 缓存
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --silent
+
+# 拷贝前端源码并构建
+COPY frontend/ ./
+RUN npm run build
+
+# ---------- Stage 2: Python 运行时 ----------
+FROM python:3.11-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    RUN_MODE=mock \
+    SIMULATE_LLM=true
+
+WORKDIR /opt/security-agent
+
+# 安装部署依赖
+COPY requirements-deploy.txt .
+RUN pip install --no-cache-dir -r requirements-deploy.txt
+
+# 拷贝后端源码
+COPY backend/ ./backend/
+COPY collector/ ./collector/
+COPY ai/ ./ai/
+COPY config/ ./config/
+COPY init_db.py .
+
+# 拷贝前端构建产物
+COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
+
+# 创建数据目录
+RUN mkdir -p db model sample_data report
+
+# 暴露端口 (Render.com 会通过 PORT 环境变量覆盖)
+EXPOSE 8000
+
+# 启动命令 — 读取 PORT 环境变量 (云平台注入), 默认 8000
+CMD sh -c "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000}"

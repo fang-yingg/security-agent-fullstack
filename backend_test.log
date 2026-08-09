@@ -1,0 +1,3713 @@
+[database] 数据库初始化完成: d:\security-agent-master\db\security.db
+[log-cleaner] 日志定期清理线程已启动
+[system] 五元闭环后台线程已启动
+[backend] 启动模式: mock
+[backend] 数据源: mock | LLM: simulate | 决策: rule | 执行: simulate
+[system] 运行模式已切换: mock
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[sim-gen] 横向移动 | 51.91.142.239 → 10.2.35.86
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.163
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.127.95
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.6.55 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.116
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.231.107 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[perception] 清洗完成: WinRM lateral movement from 51.91.142.239 to 10.2....
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.151.89 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.229.198 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知DNS隧道, level=中危, action=临时黑名单限流
+[execute] 已对 45.132.161.67 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1021 | 攻击者从已攻陷主机向内网其他主机扩展,扩大攻击范围。攻击链路:内网侦察→凭证窃取→远程登录→横向扩散→核心资产定位
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=横向移动)
+[execute] 仿真完成主机隔离, 源IP: 51.91.142.239
+[sim-gen] 正常 | 192.168.238.70 → 192.168.92.173
+[perception] 清洗完成: WAF: Normal traffic from 192.168.238.70, rate with...
+[anomaly_detect] 异常检测: 0.06
+[cognition] N/A | [正常流量] 192.168.238.70 → 192.168.92.173 | 异常分数 0.06 | 判定为正常基线流量, 无需 LLM 分析
+[decision] 仅记录告警, 持续观测 | 正常流量基线 (level=低危, evt=正常)
+[execute] 已对 192.168.238.70 启动持续观测
+[sim-gen] 正常 | 203.0.5.227 → 10.1.218.198
+[perception] 清洗完成: WAF: Normal traffic from 203.0.5.227, rate within ...
+[anomaly_detect] 异常检测: 0.03
+[cognition] N/A | [正常流量] 203.0.5.227 → 10.1.218.198 | 异常分数 0.03 | 判定为正常基线流量, 无需 LLM 分析
+[decision] 仅记录告警, 持续观测 | 正常流量基线 (level=低危, evt=正常)
+[execute] 已对 203.0.5.227 启动持续观测
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.96
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.221.217
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.30
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.213.27 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.41.3 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.169.52 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知DNS隧道, level=中危, action=临时黑名单限流
+[execute] 已对 45.132.161.106 加入临时黑名单限流
+[sim-gen] 恶意脚本 | 185.220.52.188 → 172.16.18.92
+[perception] 清洗完成: EDR: Suspicious process injection detected from 18...
+[anomaly_detect] 异常检测: 0.83
+[cognition] T1059 | 攻击者通过WebShell或命令注入执行恶意脚本,获取服务器控制权。攻击链路:漏洞利用→WebShell上传→命令执行→权限维持→内网横向
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=恶意脚本)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 185.220.52.188
+[sim-gen] 正常 | 203.0.80.223 → 10.4.125.92
+[perception] 清洗完成: EDR: Process scan completed, no threats found on 2...
+[anomaly_detect] 异常检测: 0.03
+[cognition] N/A | [正常流量] 203.0.80.223 → 10.4.125.92 | 异常分数 0.03 | 判定为正常基线流量, 无需 LLM 分析
+[decision] 仅记录告警, 持续观测 | 正常流量基线 (level=低危, evt=正常)
+[execute] 已对 203.0.80.223 启动持续观测
+[log-cleaner] 清理 clean_data 失败: no such column: collect_time
+[log-cleaner] 清理 execute_log 失败: no such column: execute_time
+[log-cleaner] 清理 firewall_rule_snapshot 失败: no such column: create_time
+[log-cleaner] 2026-08-06 21:52:12 清理完成: 0 条过期记录
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.174
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.14.242
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.28.231 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.219
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.180.17 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.165.124 加入临时黑名单限流
+[sim-gen] 正常 | 203.0.80.106 → 192.168.248.100
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.155.102 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.159 加入临时黑名单限流
+[perception] 清洗完成: CRON[1234]: job completed successfully on 203.0.80...
+[anomaly_detect] 异常检测: 0.03
+[cognition] N/A | [正常流量] 203.0.80.106 → 192.168.248.100 | 异常分数 0.03 | 判定为正常基线流量, 无需 LLM 分析
+[decision] 仅记录告警, 持续观测 | 正常流量基线 (level=低危, evt=正常)
+[execute] 已对 203.0.80.106 启动持续观测
+[sim-gen] DNS隧道 | 45.132.104.210 → 10.3.15.16
+[perception] 清洗完成: Encrypted tunnel established from 45.132.104.210 t...
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1048 | 攻击者利用DNS协议封装恶意流量,绕过防火墙检测外传数据。攻击链路:隧道建立→DNS请求编码→数据外传→C2指令接收→持续控制
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.104.210 加入临时黑名单限流
+[sim-gen] 暴力破解 | 94.232.249.173 → 172.16.129.203
+[perception] 清洗完成: RDP connection attempt from 94.232.249.173 using w...
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 94.232.249.173
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.127.157
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.101
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.94
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.135.73 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.177.239 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.127.179 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.55.169 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.190 加入临时黑名单限流
+[sim-gen] 日志清除 | 203.0.36.89 → 10.4.212.193
+[perception] 清洗完成: Windows event log cleared by 203.0.36.89 via wevtu...
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1070 | 攻击者在完成攻击后清理系统日志,隐藏入侵痕迹。攻击链路:权限获取→日志定位→日志删除/篡改→审计绕过→持续隐匿
+[decision] 持续监控行为 | 浅层规则 (level=中危, evt=日志清除)
+[execute] 已对 203.0.36.89 启动持续监控
+[sim-gen] DNS隧道 | 192.168.166.40 → 172.16.84.143
+[perception] 清洗完成: DNS query for suspicious domain xyz.malware.com fr...
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1048 | 攻击者利用DNS协议封装恶意流量,绕过防火墙检测外传数据。攻击链路:隧道建立→DNS请求编码→数据外传→C2指令接收→持续控制
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 192.168.166.40 加入临时黑名单限流
+[sim-gen] WebShell | 192.168.65.75 → 172.16.124.13
+[perception] 清洗完成: WebShell upload detected from 192.168.65.75: /var/...
+[anomaly_detect] 异常检测: 0.92
+[cognition] T1505 | 攻击者上传WebShell后门脚本到服务器,获取持久化远程控制能力。攻击链路:漏洞利用→文件上传→WebShell连接→命令执行→内网横向。攻击者通过Web应用漏洞(如文件上传漏洞)将恶意脚本上传至服务器Web目录,通过HTTP请求远程执行系统命令,获取服务器的持久化控制权限。建议立即删除WebShell文件,排查上传漏洞并修复,审计服务器近期操作记录。
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=WebShell)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 192.168.65.75
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.21
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.31.143
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.147
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.251.106 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.27.157 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.150.191 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.55
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.233.229 加入临时黑名单限流
+[sim-gen] 恶意脚本 | 45.132.71.245 → 10.5.219.245
+[perception] 清洗完成: Malicious attachment .docm from 45.132.71.245 exec...
+[anomaly_detect] 异常检测: 0.82
+[cognition] T1059 | 攻击者通过WebShell或命令注入执行恶意脚本,获取服务器控制权。攻击链路:漏洞利用→WebShell上传→命令执行→权限维持→内网横向
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=恶意脚本)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 45.132.71.245
+[sim-gen] 计划任务 | 203.0.17.100 → 10.2.231.75
+[perception] 清洗完成: CRON job created for persistence on 203.0.17.100...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1053 | 攻击者创建系统计划任务实现持久化,定期执行恶意代码。攻击链路:权限获取→任务创建→定时触发→恶意执行→持久控制
+[decision] 持续监控行为 | 浅层规则 (level=中危, evt=计划任务)
+[execute] 已对 203.0.17.100 启动持续监控
+[sim-gen] 正常 | 45.132.85.128 → 10.4.157.123
+[perception] 清洗完成: HIDS: File integrity check passed on /usr/bin/ssh...
+[anomaly_detect] 异常检测: 0.04
+[cognition] N/A | [正常流量] 45.132.85.128 → 10.4.157.123 | 异常分数 0.04 | 判定为正常基线流量, 无需 LLM 分析
+[decision] 仅记录告警, 持续观测 | 正常流量基线 (level=低危, evt=正常)
+[execute] 已对 45.132.85.128 启动持续观测
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.246
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.223
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.234.225 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.11
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.105.4 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.200.176 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.83.231 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.23 加入临时黑名单限流
+[sim-gen] 异常登录 | 185.220.9.216 → 10.4.24.85
+[perception] 清洗完成: RDP session from 185.220.9.216 to domain controlle...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 185.220.9.216 加入临时黑名单限流
+[sim-gen] 钓鱼邮件 | 203.0.23.110 → 10.1.232.114
+[perception] 清洗完成: Spear phishing email targeting CEO from 203.0.23.1...
+[anomaly_detect] 异常检测: 0.72
+[cognition] T1566 | 攻击者发送伪装成合法通知的钓鱼邮件,诱导用户点击恶意链接或下载附件。攻击链路:社工信息收集→钓鱼邮件构造→发送→用户点击→恶意代码执行
+[decision] 告警通知安全团队 | 浅层规则 (level=高危, evt=钓鱼邮件)
+[execute] 跳过进化样本 (处置不足): evt=钓鱼邮件, level=高危, action=告警通知安全团队
+[execute] 仿真完成告警工单派发, 关联IP: 203.0.23.110
+[sim-gen] 权限提升 | 193.32.93.244 → 10.1.133.82
+[perception] 清洗完成: Privilege escalation: 193.32.93.244 user→root via ...
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=权限提升)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 193.32.93.244
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.103
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.27
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 跳过进化样本 (处置不足): evt=恶意外联, level=高危, action=阻断恶意域名
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.71
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 185.220.101.206 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.178.145 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.110.180 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.133
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[sim-gen] 命令注入 | 192.168.198.250 → 10.3.46.251
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.133.155 加入临时黑名单限流
+[perception] 清洗完成: SQL injection attempt from 192.168.198.250: UNION ...
+[anomaly_detect] 异常检测: 0.90
+[cognition] T1059 | 攻击者通过Web应用注入系统命令,获取服务器执行权限。攻击链路:注入点发现→命令拼接→执行回显→反弹Shell→权限维持
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=命令注入)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 192.168.198.250
+[sim-gen] 正常 | 193.32.128.191 → 10.4.163.152
+[perception] 清洗完成: Internal monitoring poll from 193.32.128.191 to 10...
+[anomaly_detect] 异常检测: 0.04
+[cognition] N/A | [正常流量] 193.32.128.191 → 10.4.163.152 | 异常分数 0.04 | 判定为正常基线流量, 无需 LLM 分析
+[decision] 仅记录告警, 持续观测 | 正常流量基线 (level=低危, evt=正常)
+[execute] 已对 193.32.128.191 启动持续观测
+[sim-gen] 钓鱼邮件 | 185.220.4.93 → 10.3.29.245
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: Spear phishing email targeting CEO from 185.220.4....
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[anomaly_detect] 异常检测: 0.70
+[cognition] T1566 | 攻击者发送伪装成合法通知的钓鱼邮件,诱导用户点击恶意链接或下载附件。攻击链路:社工信息收集→钓鱼邮件构造→发送→用户点击→恶意代码执行
+[decision] 告警通知安全团队 | 浅层规则 (level=高危, evt=钓鱼邮件)
+[execute] 跳过进化样本 (处置不足): evt=钓鱼邮件, level=高危, action=告警通知安全团队
+[execute] 仿真完成告警工单派发, 关联IP: 185.220.4.93
+[anomaly_detect] 异常检测: 0.78
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.239.188
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.26
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 185.220.101.141 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.102
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.157.177 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.6.20 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.194.150 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.5 加入临时黑名单限流
+[sim-gen] 钓鱼邮件 | 193.32.107.236 → 10.4.20.21
+[perception] 清洗完成: Phishing email from 193.32.107.236: fake O365 logi...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1566 | 攻击者发送伪装成合法通知的钓鱼邮件,诱导用户点击恶意链接或下载附件。攻击链路:社工信息收集→钓鱼邮件构造→发送→用户点击→恶意代码执行
+[decision] 告警通知安全团队 | 浅层规则 (level=高危, evt=钓鱼邮件)
+[execute] 跳过进化样本 (处置不足): evt=钓鱼邮件, level=高危, action=告警通知安全团队
+[execute] 仿真完成告警工单派发, 关联IP: 193.32.107.236
+[sim-gen] 端口扫描 | 91.214.103.180 → 10.5.8.63
+[perception] 清洗完成: Full TCP port scan from 91.214.103.180 detected...
+[anomaly_detect] 异常检测: 0.64
+[cognition] T1046 | 攻击者对内网全端口批量探测,搜集存活主机与开放服务,为后续横向渗透做准备。攻击链路:ICMP存活探测→全端口扫描→服务信息搜集→漏洞匹配
+[decision] 蜜罐诱捕引流 | 浅层规则 (level=中危, evt=端口扫描)
+[execute] 跳过进化样本 (处置不足): evt=端口扫描, level=中危, action=蜜罐诱捕引流
+[execute] 仿真完成攻击流量引流至蜜罐, 源IP: 91.214.103.180
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 跳过进化样本 (处置不足): evt=凭证窃取, level=高危, action=封禁攻击源IP
+[execute] 成功仿真封禁 IP: 10.3.38.149
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.78
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.135
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.26 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[sim-gen] 异常登录 | 45.132.252.1 → 10.5.61.207
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.160.94 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[perception] 清洗完成: Impossible travel: user logged in from 45.132.252....
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.149.118 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.92.44 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.83.160 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.69
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.252.1
+[sim-gen] 暴力破解 | 185.220.71.172 → 172.16.172.68
+[perception] 清洗完成: SSH brute force: 100+ failed attempts from 185.220...
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 185.220.71.172
+[sim-gen] 异常登录 | 193.32.148.197 → 10.4.247.116
+[perception] 清洗完成: VPN connection from unknown location 193.32.148.19...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 193.32.148.197 加入临时黑名单限流
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.55
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.65.240
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.104
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.252.181 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.154.188 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.48.160 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.55
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 91.134.213.55 加入临时黑名单限流
+[sim-gen] 计划任务 | 91.214.241.83 → 172.16.160.141
+[perception] 清洗完成: CRON job created for persistence on 91.214.241.83...
+[anomaly_detect] 异常检测: 0.73
+[cognition] T1053 | 攻击者创建系统计划任务实现持久化,定期执行恶意代码。攻击链路:权限获取→任务创建→定时触发→恶意执行→持久控制
+[decision] 持续监控行为 | 浅层规则 (level=中危, evt=计划任务)
+[execute] 已对 91.214.241.83 启动持续监控
+[sim-gen] 暴力破解 | 203.0.44.204 → 192.168.156.161
+[perception] 清洗完成: RDP brute force: 50+ failed attempts from 203.0.44...
+[anomaly_detect] 异常检测: 0.75
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 203.0.44.204
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[sim-gen] 端口扫描 | 185.220.205.190 → 10.5.207.193
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.219
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.126
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.28.180 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.62 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.43.170 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[perception] 清洗完成: UDP scan detected: 185.220.205.190 probing DNS por...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.191.119 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.55
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知DNS隧道, level=中危, action=临时黑名单限流
+[execute] 已对 45.132.161.122 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.64
+[cognition] T1046 | 攻击者对内网全端口批量探测,搜集存活主机与开放服务,为后续横向渗透做准备。攻击链路:ICMP存活探测→全端口扫描→服务信息搜集→漏洞匹配
+[decision] 蜜罐诱捕引流 | 浅层规则 (level=中危, evt=端口扫描)
+[execute] 仿真完成攻击流量引流至蜜罐, 源IP: 185.220.205.190
+[sim-gen] 数据外传 | 45.132.223.2 → 172.16.242.43
+[perception] 清洗完成: Large data exfiltration: 45.132.223.2 uploaded 500...
+[anomaly_detect] 异常检测: 0.83
+[cognition] T1041 | 攻击者将窃取的敏感数据通过加密通道外传至境外服务器。攻击链路:数据定位→打包压缩→加密传输→外传C2→痕迹清理
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=数据外传)
+[execute] 仿真完成主机隔离, 源IP: 45.132.223.2
+[sim-gen] 异常登录 | 203.0.166.118 → 192.168.53.227
+[perception] 清洗完成: Impossible travel: user logged in from 203.0.166.1...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 203.0.166.118
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.251
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.175
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.240
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.86 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.187.101 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.251.24 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.55
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.158 加入临时黑名单限流
+[sim-gen] WebShell | 91.214.125.35 → 172.16.83.37
+[perception] 清洗完成: WebShell upload detected from 91.214.125.35: /var/...
+[anomaly_detect] 异常检测: 0.94
+[cognition] T1505 | 攻击者上传WebShell后门脚本到服务器,获取持久化远程控制能力。攻击链路:漏洞利用→文件上传→WebShell连接→命令执行→内网横向。攻击者通过Web应用漏洞(如文件上传漏洞)将恶意脚本上传至服务器Web目录,通过HTTP请求远程执行系统命令,获取服务器的持久化控制权限。建议立即删除WebShell文件,排查上传漏洞并修复,审计服务器近期操作记录。
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=WebShell)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 91.214.125.35
+[sim-gen] 正常 | 192.168.95.130 → 192.168.102.126
+[perception] 清洗完成: WAF: Normal traffic from 192.168.95.130, rate with...
+[anomaly_detect] 异常检测: 0.06
+[cognition] N/A | [正常流量] 192.168.95.130 → 192.168.102.126 | 异常分数 0.06 | 判定为正常基线流量, 无需 LLM 分析
+[decision] 仅记录告警, 持续观测 | 正常流量基线 (level=低危, evt=正常)
+[execute] 已对 192.168.95.130 启动持续观测
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.90
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.160
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.18
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.197
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.27.163 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.236.134 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.176.252 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.179.31 加入临时黑名单限流
+[sim-gen] SQL注入 | 91.214.127.27 → 10.3.175.160
+[perception] 清洗完成: SQL injection from 91.214.127.27: ' OR '1'='1' byp...
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1059 | 攻击者通过Web应用注入系统命令,获取服务器执行权限。攻击链路:注入点发现→命令拼接→执行回显→反弹Shell→权限维持
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=命令注入)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 91.214.127.27
+[sim-gen] 暴力破解 | 193.32.133.218 → 172.16.120.90
+[perception] 清洗完成: RDP connection attempt from 193.32.133.218 using w...
+[anomaly_detect] 异常检测: 0.73
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 193.32.133.218
+[sim-gen] 权限提升 | 94.232.90.157 → 192.168.148.174
+[perception] 清洗完成: UAC bypass attempt via trusted path from 94.232.90...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=权限提升)
+[execute] 跳过进化样本 (处置不足): evt=权限提升, level=高危, action=终止恶意进程
+[execute] 仿真完成恶意进程 Kill, 目标IP: 94.232.90.157
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 跳过进化样本 (处置不足): evt=后门植入, level=高危, action=隔离恶意文件
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.43
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.11.230
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.137.22 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.78
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.66
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.21.178 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.33.181 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.171.219 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.83
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.5.30 加入临时黑名单限流
+[sim-gen] 后门植入 | 91.214.147.48 → 192.168.1.222
+[perception] 清洗完成: HIDS: Unauthorized SSH key added on 91.214.147.48...
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 91.214.147.48
+[sim-gen] 漏洞利用 | 45.132.89.152 → 10.3.226.45
+[perception] 清洗完成: WAF: Remote file inclusion blocked from 45.132.89....
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.201
+[anomaly_detect] 异常检测: 0.90
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.220
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.90 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.20
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.53.71 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.217.43 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知C2通信, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.52 加入临时黑名单限流
+[sim-gen] 命令注入 | 185.220.57.81 → 192.168.88.123
+[perception] 清洗完成: Remote code execution via struts2 from 185.220.57....
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[sim-gen] 异常登录 | 157.230.26.117 → 10.2.250.189
+[perception] 清洗完成: RDP session from 157.230.26.117 to domain controll...
+[anomaly_detect] 异常检测: 0.72
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 157.230.26.117 加入临时黑名单限流
+[sim-gen] 权限提升 | 193.32.50.209 → 10.2.174.24
+[perception] 清洗完成: Token theft via lsass.exe injection on 193.32.50.2...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=权限提升)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 193.32.50.209
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.235
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知PowerShell攻击, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.150
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.52 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 91.134.111.185 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.106.239 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.135.85 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.150.48 加入临时黑名单限流
+[sim-gen] 钓鱼邮件 | 51.91.183.92 → 192.168.183.203
+[perception] 清洗完成: Credential harvesting page accessed from 51.91.183...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1566 | 攻击者发送伪装成合法通知的钓鱼邮件,诱导用户点击恶意链接或下载附件。攻击链路:社工信息收集→钓鱼邮件构造→发送→用户点击→恶意代码执行
+[decision] 告警通知安全团队 | 浅层规则 (level=高危, evt=钓鱼邮件)
+[execute] 跳过进化样本 (处置不足): evt=钓鱼邮件, level=高危, action=告警通知安全团队
+[execute] 仿真完成告警工单派发, 关联IP: 51.91.183.92
+[sim-gen] 权限提升 | 192.168.138.90 → 172.16.247.182
+[perception] 清洗完成: HIDS: SELinux policy violation from 192.168.138.90...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 192.168.138.90 加入临时黑名单限流
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.240
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 跳过进化样本 (处置不足): evt=凭证窃取, level=高危, action=封禁攻击源IP
+[execute] 成功仿真封禁 IP: 10.3.62.218
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.13 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.66
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.91.155 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.226.157 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.93.29 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.192 加入临时黑名单限流
+[sim-gen] XSS | 94.232.123.76 → 10.1.236.184
+[perception] 清洗完成: XSS reflected from 94.232.123.76: <script>alert('X...
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1059 | 攻击者注入恶意脚本到Web页面,劫持用户会话或窃取凭证。攻击链路:反射点发现→Payload构造→脚本注入→会话劫持→权限获取
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=XSS)
+[execute] 跳过进化样本 (处置不足): evt=XSS, level=高危, action=封禁攻击源IP
+[execute] 成功仿真封禁 IP: 94.232.123.76
+[sim-gen] 漏洞利用 | 51.91.184.254 → 10.4.108.240
+[perception] 清洗完成: Buffer overflow exploit attempt from 51.91.184.254...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[sim-gen] 正常 | 45.132.103.248 → 10.5.106.208
+[perception] 清洗完成: HIDS: File integrity check passed on /usr/bin/ssh...
+[anomaly_detect] 异常检测: 0.04
+[cognition] N/A | [正常流量] 45.132.103.248 → 10.5.106.208 | 异常分数 0.04 | 判定为正常基线流量, 无需 LLM 分析
+[decision] 仅记录告警, 持续观测 | 正常流量基线 (level=低危, evt=正常)
+[execute] 已对 45.132.103.248 启动持续观测
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.26.118
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.84
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.117 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.100.163 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.135.228 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.151.187 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 23.94.130.75 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.237.103 加入临时黑名单限流
+[sim-gen] 端口扫描 | 192.168.183.181 → 10.5.45.116
+[perception] 清洗完成: SYN scan detected from 192.168.183.181 -> ports 1-...
+[anomaly_detect] 异常检测: 0.65
+[cognition] T1046 | 攻击者对内网全端口批量探测,搜集存活主机与开放服务,为后续横向渗透做准备。攻击链路:ICMP存活探测→全端口扫描→服务信息搜集→漏洞匹配
+[decision] 蜜罐诱捕引流 | 浅层规则 (level=中危, evt=端口扫描)
+[execute] 仿真完成攻击流量引流至蜜罐, 源IP: 192.168.183.181
+[sim-gen] 端口扫描 | 45.132.63.16 → 172.16.109.127
+[perception] 清洗完成: UDP scan detected: 45.132.63.16 probing DNS ports...
+[anomaly_detect] 异常检测: 0.64
+[cognition] T1046 | 攻击者对内网全端口批量探测,搜集存活主机与开放服务,为后续横向渗透做准备。攻击链路:ICMP存活探测→全端口扫描→服务信息搜集→漏洞匹配
+[decision] 蜜罐诱捕引流 | 浅层规则 (level=中危, evt=端口扫描)
+[execute] 仿真完成攻击流量引流至蜜罐, 源IP: 45.132.63.16
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.188.58
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.59
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.82 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.126.153 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.178.119 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.43.158 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.71
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[sim-gen] 暴力破解 | 203.0.33.179 → 10.4.216.19
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.104.116 加入临时黑名单限流
+[perception] 清洗完成: SSH brute force: 100+ failed attempts from 203.0.3...
+[anomaly_detect] 异常检测: 0.74
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 203.0.33.179
+[sim-gen] 漏洞利用 | 192.168.226.87 → 172.16.218.114
+[perception] 清洗完成: Log4j JNDI injection: 192.168.226.87 -> ${jndi:lda...
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[sim-gen] 服务探测 | 91.214.28.218 → 10.3.167.140
+[perception] 清洗完成: Service version probe: 91.214.28.218 fingerprintin...
+[anomaly_detect] 异常检测: 0.56
+[cognition] T1046 | 攻击者对目标主机开放服务进行版本探测,识别可利用漏洞。攻击链路:端口扫描→服务识别→版本匹配→漏洞查询→攻击准备
+[decision] 仅记录告警, 持续观测 | 浅层规则 (level=低危, evt=服务探测)
+[execute] 已对 91.214.28.218 启动持续观测
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.73
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.123.183
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 跳过进化样本 (处置不足): evt=恶意外联, level=高危, action=阻断恶意域名
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.163
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.162.235 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.16.6 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[sim-gen] 异常登录 | 193.32.29.35 → 10.2.74.253
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.68.200 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.184.67 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.90
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.206 加入临时黑名单限流
+[perception] 清洗完成: VPN connection from unknown location 193.32.29.35...
+[anomaly_detect] 异常检测: 0.70
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 跳过进化样本 (处置不足): evt=异常登录, level=中危, action=临时黑名单限流
+[execute] 已对 193.32.29.35 加入临时黑名单限流
+[sim-gen] 暴力破解 | 157.230.48.121 → 192.168.116.53
+[perception] 清洗完成: SMB login brute force detected from 157.230.48.121...
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 157.230.48.121
+[sim-gen] 钓鱼邮件 | 91.214.183.224 → 10.1.16.101
+[perception] 清洗完成: Phishing email from 91.214.183.224: fake O365 logi...
+[anomaly_detect] 异常检测: 0.72
+[cognition] T1566 | 攻击者发送伪装成合法通知的钓鱼邮件,诱导用户点击恶意链接或下载附件。攻击链路:社工信息收集→钓鱼邮件构造→发送→用户点击→恶意代码执行
+[decision] 告警通知安全团队 | 浅层规则 (level=高危, evt=钓鱼邮件)
+[execute] 跳过进化样本 (处置不足): evt=钓鱼邮件, level=高危, action=告警通知安全团队
+[execute] 仿真完成告警工单派发, 关联IP: 91.214.183.224
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.237.158
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 跳过进化样本 (处置不足): evt=后门植入, level=高危, action=隔离恶意文件
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.226
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.223
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.89 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.37.90 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.8.214 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.243.164 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.90
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.193.45 加入临时黑名单限流
+[sim-gen] 恶意脚本 | 185.220.184.3 → 10.4.112.11
+[perception] 清洗完成: EDR: Suspicious process injection detected from 18...
+[anomaly_detect] 异常检测: 0.83
+[cognition] T1059 | 攻击者通过WebShell或命令注入执行恶意脚本,获取服务器控制权。攻击链路:漏洞利用→WebShell上传→命令执行→权限维持→内网横向
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=恶意脚本)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 185.220.184.3
+[sim-gen] 命令注入 | 45.132.67.137 → 192.168.45.134
+[perception] 清洗完成: WAF: SQL injection blocked from 45.132.67.137 agai...
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1059 | 攻击者通过Web应用注入系统命令,获取服务器执行权限。攻击链路:注入点发现→命令拼接→执行回显→反弹Shell→权限维持
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=命令注入)
+[execute] 跳过进化样本 (处置不足): evt=命令注入, level=高危, action=终止恶意进程
+[execute] 仿真完成恶意进程 Kill, 目标IP: 45.132.67.137
+[sim-gen] 凭证窃取 | 94.232.150.162 → 10.4.144.41
+[perception] 清洗完成: Pass-the-hash attack detected from 94.232.150.162...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 94.232.150.162
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知PowerShell攻击, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.131
+[anomaly_detect] 异常检测: 0.90
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.132
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.162.56 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.233
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.151.156 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.231.98 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.203 加入临时黑名单限流
+[sim-gen] 暴力破解 | 51.91.198.62 → 10.3.11.135
+[perception] 清洗完成: WAF: Rate limiting triggered for 51.91.198.62...
+[anomaly_detect] 异常检测: 0.75
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 51.91.198.62 加入临时黑名单限流
+[sim-gen] 漏洞利用 | 45.132.219.146 → 10.5.93.115
+[perception] 清洗完成: Buffer overflow exploit attempt from 45.132.219.14...
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[sim-gen] 日志清除 | 51.91.184.182 → 10.1.145.230
+[perception] 清洗完成: Syslog service stopped by 51.91.184.182...
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1070 | 攻击者在完成攻击后清理系统日志,隐藏入侵痕迹。攻击链路:权限获取→日志定位→日志删除/篡改→审计绕过→持续隐匿
+[decision] 持续监控行为 | 浅层规则 (level=中危, evt=日志清除)
+[execute] 已对 51.91.184.182 启动持续监控
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.99.156
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.227
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.62
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.149.185 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.207.189 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.20.164 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.138
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.63.35 加入临时黑名单限流
+[sim-gen] 漏洞扫描 | 193.32.105.217 → 10.3.246.134
+[perception] 清洗完成: Nessus vulnerability scan detected from 193.32.105...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1595 | 攻击者利用Nessus/OpenVAS等工具对目标进行自动化漏洞扫描,识别可利用漏洞。攻击链路:信息收集→漏洞扫描→漏洞验证→漏洞利用
+[decision] 蜜罐诱捕引流 | 浅层规则 (level=中危, evt=漏洞扫描)
+[execute] 仿真完成攻击流量引流至蜜罐, 源IP: 193.32.105.217
+[sim-gen] 异常登录 | 193.32.105.93 → 172.16.85.100
+[perception] 清洗完成: User administrator login from 193.32.105.93 at unu...
+[anomaly_detect] 异常检测: 0.68
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 193.32.105.93 加入临时黑名单限流
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.114
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 跳过进化样本 (处置不足): evt=后门植入, level=高危, action=隔离恶意文件
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.116
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.249 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.144.26 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.142.186 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[sim-gen] 钓鱼邮件 | 94.232.45.1 → 10.5.51.47
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.151.108 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知C2通信, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.189.24 加入临时黑名单限流
+[perception] 清洗完成: Credential harvesting page accessed from 94.232.45...
+[anomaly_detect] 异常检测: 0.73
+[cognition] T1566 | 攻击者发送伪装成合法通知的钓鱼邮件,诱导用户点击恶意链接或下载附件。攻击链路:社工信息收集→钓鱼邮件构造→发送→用户点击→恶意代码执行
+[decision] 告警通知安全团队 | 浅层规则 (level=高危, evt=钓鱼邮件)
+[execute] 跳过进化样本 (处置不足): evt=钓鱼邮件, level=高危, action=告警通知安全团队
+[execute] 仿真完成告警工单派发, 关联IP: 94.232.45.1
+[sim-gen] XSS | 157.230.169.120 → 10.3.156.82
+[perception] 清洗完成: XSS reflected from 157.230.169.120: <script>alert(...
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1059 | 攻击者注入恶意脚本到Web页面,劫持用户会话或窃取凭证。攻击链路:反射点发现→Payload构造→脚本注入→会话劫持→权限获取
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=XSS)
+[execute] 跳过进化样本 (处置不足): evt=XSS, level=高危, action=封禁攻击源IP
+[execute] 成功仿真封禁 IP: 157.230.169.120
+[sim-gen] DNS隧道 | 45.132.140.45 → 192.168.164.172
+[perception] 清洗完成: DNS query for suspicious domain xyz.malware.com fr...
+[anomaly_detect] 异常检测: 0.83
+[cognition] T1048 | 攻击者利用DNS协议封装恶意流量,绕过防火墙检测外传数据。攻击链路:隧道建立→DNS请求编码→数据外传→C2指令接收→持续控制
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.140.45 加入临时黑名单限流
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.148
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.130
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 185.220.101.211 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.48.135 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.101.61 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.47.200 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.65.124 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.101 加入临时黑名单限流
+[sim-gen] 横向移动 | 192.168.166.75 → 10.1.122.205
+[perception] 清洗完成: WinRM lateral movement from 192.168.166.75 to 10.1...
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1021 | 攻击者从已攻陷主机向内网其他主机扩展,扩大攻击范围。攻击链路:内网侦察→凭证窃取→远程登录→横向扩散→核心资产定位
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=横向移动)
+[execute] 仿真完成主机隔离, 源IP: 192.168.166.75
+[sim-gen] 暴力破解 | 157.230.17.121 → 10.5.169.27
+[perception] 清洗完成: FTP authentication failed for user admin from 157....
+[anomaly_detect] 异常检测: 0.74
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 157.230.17.121
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[sim-gen] 暴力破解 | 157.230.118.119 → 10.4.54.125
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.82
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.237.118
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.14
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.60
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.61 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.136.42 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[perception] 清洗完成: Failed password for invalid user root from 157.230...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.123.13 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 91.134.216.57 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.75
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 157.230.118.119
+[sim-gen] 异常登录 | 157.230.100.151 → 172.16.12.60
+[perception] 清洗完成: User root logged in from 157.230.100.151 via SSH o...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 157.230.100.151 加入临时黑名单限流
+[sim-gen] 异常登录 | 203.0.181.134 → 10.5.171.129
+[perception] 清洗完成: Impossible travel: user logged in from 203.0.181.1...
+[anomaly_detect] 异常检测: 0.69
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 203.0.181.134
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知PowerShell攻击, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.145
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.122
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.227 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.173
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.237.62 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.117.73 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.48
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.233.13 加入临时黑名单限流
+[sim-gen] 权限提升 | 157.230.54.185 → 10.1.241.97
+[perception] 清洗完成: HIDS: SELinux policy violation from 157.230.54.185...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 157.230.54.185 加入临时黑名单限流
+[sim-gen] 权限提升 | 94.232.213.153 → 10.3.89.139
+[perception] 清洗完成: HIDS: SELinux policy violation from 94.232.213.153...
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 94.232.213.153 加入临时黑名单限流
+[sim-gen] C2通信 | 94.232.136.48 → 10.1.208.226
+[perception] 清洗完成: C2 beacon detected: 94.232.136.48 -> 10.1.208.226:...
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1071 | 受害主机主动连接C2服务器,接收远程指令,攻击者可完全控制目标主机。攻击链路:恶意软件植入→DNS/HTTP外联→C2握手→指令下发→数据回传
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=C2通信)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 94.232.136.48
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.65
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.34.185
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.145.236 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 跳过进化样本 (处置不足): evt=恶意外联, level=高危, action=阻断恶意域名
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.80
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.223.204 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.4.29 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.188
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.252 加入临时黑名单限流
+[sim-gen] 恶意脚本 | 94.232.72.160 → 192.168.59.57
+[perception] 清洗完成: EDR: Suspicious process injection detected from 94...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1059 | 攻击者通过WebShell或命令注入执行恶意脚本,获取服务器控制权。攻击链路:漏洞利用→WebShell上传→命令执行→权限维持→内网横向
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=恶意脚本)
+[execute] 跳过进化样本 (处置不足): evt=恶意脚本, level=高危, action=终止恶意进程
+[execute] 仿真完成恶意进程 Kill, 目标IP: 94.232.72.160
+[sim-gen] 凭证窃取 | 157.230.254.207 → 172.16.149.168
+[perception] 清洗完成: Pass-the-hash attack detected from 157.230.254.207...
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 157.230.254.207
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[sim-gen] 异常登录 | 94.232.243.72 → 192.168.224.119
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.64
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.8
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 跳过进化样本 (处置不足): evt=恶意外联, level=高危, action=阻断恶意域名
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.67
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.97 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.107.112 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[perception] 清洗完成: User root logged in from 94.232.243.72 via SSH out...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.81.253 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.19 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.72
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 94.232.243.72 加入临时黑名单限流
+[sim-gen] 服务探测 | 91.214.132.23 → 192.168.151.130
+[perception] 清洗完成: Service version probe: 91.214.132.23 fingerprintin...
+[anomaly_detect] 异常检测: 0.55
+[cognition] T1046 | 攻击者对目标主机开放服务进行版本探测,识别可利用漏洞。攻击链路:端口扫描→服务识别→版本匹配→漏洞查询→攻击准备
+[decision] 仅记录告警, 持续观测 | 浅层规则 (level=低危, evt=服务探测)
+[execute] 已对 91.214.132.23 启动持续观测
+[sim-gen] 端口扫描 | 193.32.28.225 → 10.5.232.110
+[perception] 清洗完成: Massive ICMP probe from 193.32.28.225...
+[anomaly_detect] 异常检测: 0.64
+[cognition] T1046 | 攻击者对内网全端口批量探测,搜集存活主机与开放服务,为后续横向渗透做准备。攻击链路:ICMP存活探测→全端口扫描→服务信息搜集→漏洞匹配
+[decision] 蜜罐诱捕引流 | 浅层规则 (level=中危, evt=端口扫描)
+[execute] 跳过进化样本 (处置不足): evt=端口扫描, level=中危, action=蜜罐诱捕引流
+[execute] 仿真完成攻击流量引流至蜜罐, 源IP: 193.32.28.225
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.239
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.49.87
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.200 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.162
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.90.225 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.28.213 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.208.67 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.90
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.107 加入临时黑名单限流
+[sim-gen] 异常登录 | 203.0.154.130 → 10.3.166.198
+[perception] 清洗完成: VPN connection from unknown location 203.0.154.130...
+[anomaly_detect] 异常检测: 0.69
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 203.0.154.130 加入临时黑名单限流
+[sim-gen] 异常登录 | 91.214.109.194 → 10.4.212.77
+[perception] 清洗完成: VPN connection from unknown location 91.214.109.19...
+[anomaly_detect] 异常检测: 0.69
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 91.214.109.194 加入临时黑名单限流
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.11
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[sim-gen] 恶意脚本 | 203.0.40.247 → 10.4.15.110
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.21.117
+[anomaly_detect] 异常检测: 0.78
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.173
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.150.42 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.47.211 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[perception] 清洗完成: Malicious attachment .docm from 203.0.40.247 execu...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.69.87 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.200
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.79.133 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.82
+[cognition] T1059 | 攻击者通过WebShell或命令注入执行恶意脚本,获取服务器控制权。攻击链路:漏洞利用→WebShell上传→命令执行→权限维持→内网横向
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=恶意脚本)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 203.0.40.247
+[sim-gen] 权限提升 | 157.230.201.120 → 172.16.102.142
+[perception] 清洗完成: Privilege escalation: 157.230.201.120 user→root vi...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=权限提升)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 157.230.201.120
+[sim-gen] 日志清除 | 94.232.63.57 → 10.3.79.56
+[perception] 清洗完成: Windows event log cleared by 94.232.63.57 via wevt...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1070 | 攻击者在完成攻击后清理系统日志,隐藏入侵痕迹。攻击链路:权限获取→日志定位→日志删除/篡改→审计绕过→持续隐匿
+[decision] 持续监控行为 | 浅层规则 (level=中危, evt=日志清除)
+[execute] 已对 94.232.63.57 启动持续监控
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.182
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.18.122
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.208 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.44
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[sim-gen] 异常登录 | 193.32.247.6 → 172.16.82.2
+[execute] 已对 10.3.128.177 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[perception] 清洗完成: User root logged in from 193.32.247.6 via SSH outs...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.205.13 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.56.204 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.58 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.70
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 193.32.247.6 加入临时黑名单限流
+[sim-gen] 恶意脚本 | 157.230.158.48 → 192.168.116.91
+[perception] 清洗完成: EDR: Ransomware file encryption detected on 157.23...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1059 | 攻击者通过WebShell或命令注入执行恶意脚本,获取服务器控制权。攻击链路:漏洞利用→WebShell上传→命令执行→权限维持→内网横向
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=恶意脚本)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 157.230.158.48
+[sim-gen] 异常登录 | 193.32.82.152 → 10.5.15.173
+[perception] 清洗完成: User root logged in from 193.32.82.152 via SSH out...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 193.32.82.152 加入临时黑名单限流
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[sim-gen] 暴力破解 | 193.32.142.17 → 192.168.246.112
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.14
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.217
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.176 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.78
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.104
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.107.167 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[perception] 清洗完成: WAF: Rate limiting triggered for 193.32.142.17...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.30.193 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.189
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.163.95 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=暴力破解, level=中危, action=临时黑名单限流
+[execute] 已对 193.32.142.17 加入临时黑名单限流
+[sim-gen] 凭证窃取 | 193.32.168.193 → 10.5.112.197
+[perception] 清洗完成: Mimikatz credential dump detected on 193.32.168.19...
+[anomaly_detect] 异常检测: 0.82
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 跳过进化样本 (处置不足): evt=凭证窃取, level=高危, action=封禁攻击源IP
+[execute] 成功仿真封禁 IP: 193.32.168.193
+[sim-gen] 暴力破解 | 193.32.98.144 → 10.5.193.155
+[perception] 清洗完成: FTP authentication failed for user admin from 193....
+[anomaly_detect] 异常检测: 0.75
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 193.32.98.144
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.193
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 跳过进化样本 (处置不足): evt=凭证窃取, level=高危, action=封禁攻击源IP
+[execute] 成功仿真封禁 IP: 10.3.221.184
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.12.126 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.222 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.209.32 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.27.114 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.125
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.44.43 加入临时黑名单限流
+[sim-gen] 权限提升 | 185.220.191.65 → 10.3.209.81
+[perception] 清洗完成: Token theft via lsass.exe injection on 185.220.191...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=权限提升)
+[execute] 跳过进化样本 (处置不足): evt=权限提升, level=高危, action=终止恶意进程
+[execute] 仿真完成恶意进程 Kill, 目标IP: 185.220.191.65
+[sim-gen] XSS | 94.232.145.170 → 10.5.83.150
+[perception] 清洗完成: XSS reflected from 94.232.145.170: <script>alert('...
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1059 | 攻击者注入恶意脚本到Web页面,劫持用户会话或窃取凭证。攻击链路:反射点发现→Payload构造→脚本注入→会话劫持→权限获取
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=XSS)
+[execute] 跳过进化样本 (处置不足): evt=XSS, level=高危, action=封禁攻击源IP
+[execute] 成功仿真封禁 IP: 94.232.145.170
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.161
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.183
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.101 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.96
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.171.128 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.174.187 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.242
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.221.37 加入临时黑名单限流
+[sim-gen] DNS隧道 | 51.91.248.60 → 10.4.244.171
+[perception] 清洗完成: DNS query for suspicious domain xyz.malware.com fr...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1048 | 攻击者利用DNS协议封装恶意流量,绕过防火墙检测外传数据。攻击链路:隧道建立→DNS请求编码→数据外传→C2指令接收→持续控制
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=DNS隧道, level=中危, action=临时黑名单限流
+[execute] 已对 51.91.248.60 加入临时黑名单限流
+[sim-gen] 暴力破解 | 192.168.193.216 → 10.5.57.57
+[perception] 清洗完成: RDP man-in-the-middle attack detected from 192.168...
+[anomaly_detect] 异常检测: 0.75
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 192.168.193.216
+[sim-gen] 端口扫描 | 91.214.133.74 → 10.1.11.105
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: Massive ICMP probe from 91.214.133.74...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[anomaly_detect] 异常检测: 0.66
+[cognition] T1046 | 攻击者对内网全端口批量探测,搜集存活主机与开放服务,为后续横向渗透做准备。攻击链路:ICMP存活探测→全端口扫描→服务信息搜集→漏洞匹配
+[decision] 蜜罐诱捕引流 | 浅层规则 (level=中危, evt=端口扫描)
+[execute] 仿真完成攻击流量引流至蜜罐, 源IP: 91.214.133.74
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.218
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.208
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.85
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 91.134.111.97 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.187.133 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.224.64 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 23.94.240.61 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.90
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知DNS隧道, level=中危, action=临时黑名单限流
+[execute] 已对 45.132.161.160 加入临时黑名单限流
+[sim-gen] 恶意脚本 | 193.32.249.157 → 192.168.190.30
+[perception] 清洗完成: EDR: Fileless malware execution via PowerShell fro...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.32.249.157
+[sim-gen] 数据外传 | 45.132.226.196 → 10.3.202.142
+[perception] 清洗完成: Large data exfiltration: 45.132.226.196 uploaded 5...
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1041 | 攻击者将窃取的敏感数据通过加密通道外传至境外服务器。攻击链路:数据定位→打包压缩→加密传输→外传C2→痕迹清理
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=数据外传)
+[execute] 跳过进化样本 (处置不足): evt=数据外传, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 45.132.226.196
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.54
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.130.115
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.64.24 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.78
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.122
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.241.12 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.247.119 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.217
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 91.134.136.34 加入临时黑名单限流
+[sim-gen] WebShell | 91.214.86.62 → 10.2.160.15
+[perception] 清洗完成: WebShell upload detected from 91.214.86.62: /var/w...
+[anomaly_detect] 异常检测: 0.93
+[cognition] T1505 | 攻击者上传WebShell后门脚本到服务器,获取持久化远程控制能力。攻击链路:漏洞利用→文件上传→WebShell连接→命令执行→内网横向。攻击者通过Web应用漏洞(如文件上传漏洞)将恶意脚本上传至服务器Web目录,通过HTTP请求远程执行系统命令,获取服务器的持久化控制权限。建议立即删除WebShell文件,排查上传漏洞并修复,审计服务器近期操作记录。
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=WebShell)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 91.214.86.62
+[sim-gen] WebShell | 91.214.41.148 → 172.16.47.70
+[perception] 清洗完成: WAF: WebShell upload attempt blocked from 91.214.4...
+[anomaly_detect] 异常检测: 0.94
+[cognition] T1505 | 攻击者上传WebShell后门脚本到服务器,获取持久化远程控制能力。攻击链路:漏洞利用→文件上传→WebShell连接→命令执行→内网横向。攻击者通过Web应用漏洞(如文件上传漏洞)将恶意脚本上传至服务器Web目录,通过HTTP请求远程执行系统命令,获取服务器的持久化控制权限。建议立即删除WebShell文件,排查上传漏洞并修复,审计服务器近期操作记录。
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=WebShell)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 91.214.41.148
+[sim-gen] 横向移动 | 203.0.198.155 → 10.3.19.234
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: SMB relay attack detected: 203.0.198.155 -> 10.3.1...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1021 | 攻击者从已攻陷主机向内网其他主机扩展,扩大攻击范围。攻击链路:内网侦察→凭证窃取→远程登录→横向扩散→核心资产定位
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=横向移动)
+[execute] 仿真完成主机隔离, 源IP: 203.0.198.155
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知PowerShell攻击, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.9
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.10
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.184
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.187.195 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.2.63 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.50.130 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.239
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.180 加入临时黑名单限流
+[sim-gen] 横向移动 | 94.232.50.240 → 10.5.121.69
+[perception] 清洗完成: RDP lateral movement: 94.232.50.240 -> 10.5.121.69...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1021 | 攻击者从已攻陷主机向内网其他主机扩展,扩大攻击范围。攻击链路:内网侦察→凭证窃取→远程登录→横向扩散→核心资产定位
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=横向移动)
+[execute] 仿真完成主机隔离, 源IP: 94.232.50.240
+[sim-gen] 暴力破解 | 192.168.25.5 → 10.1.47.56
+[perception] 清洗完成: RDP brute force: 50+ failed attempts from 192.168....
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 192.168.25.5
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.50
+[anomaly_detect] 异常检测: 0.82
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 跳过进化样本 (处置不足): evt=凭证窃取, level=高危, action=封禁攻击源IP
+[execute] 成功仿真封禁 IP: 10.3.131.37
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 91.134.252.22 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.130 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.78.34 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.122.152 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 23.94.191.56 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.78 加入临时黑名单限流
+[sim-gen] 命令注入 | 45.132.183.95 → 10.5.169.35
+[perception] 清洗完成: WAF: SQL injection blocked from 45.132.183.95 agai...
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1059 | 攻击者通过Web应用注入系统命令,获取服务器执行权限。攻击链路:注入点发现→命令拼接→执行回显→反弹Shell→权限维持
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=命令注入)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 45.132.183.95
+[sim-gen] 暴力破解 | 203.0.216.186 → 192.168.232.9
+[perception] 清洗完成: SMB login brute force detected from 203.0.216.186...
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 203.0.216.186
+[sim-gen] 异常登录 | 94.232.175.195 → 10.1.219.236
+[perception] 清洗完成: User root logged in from 94.232.175.195 via SSH ou...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 94.232.175.195 加入临时黑名单限流
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知PowerShell攻击, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.168
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.87.173
+[anomaly_detect] 异常检测: 0.78
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.132
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 91.134.66.235 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.28.88 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.188.155 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.111.237 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.202.71 加入临时黑名单限流
+[sim-gen] 端口扫描 | 91.214.230.4 → 172.16.117.213
+[perception] 清洗完成: SYN scan detected from 91.214.230.4 -> ports 1-102...
+[anomaly_detect] 异常检测: 0.63
+[cognition] T1046 | 攻击者对内网全端口批量探测,搜集存活主机与开放服务,为后续横向渗透做准备。攻击链路:ICMP存活探测→全端口扫描→服务信息搜集→漏洞匹配
+[decision] 蜜罐诱捕引流 | 浅层规则 (level=中危, evt=端口扫描)
+[execute] 仿真完成攻击流量引流至蜜罐, 源IP: 91.214.230.4
+[sim-gen] WebShell | 203.0.216.204 → 10.1.17.215
+[perception] 清洗完成: WebShell upload detected from 203.0.216.204: /var/...
+[anomaly_detect] 异常检测: 0.93
+[cognition] T1505 | 攻击者上传WebShell后门脚本到服务器,获取持久化远程控制能力。攻击链路:漏洞利用→文件上传→WebShell连接→命令执行→内网横向。攻击者通过Web应用漏洞(如文件上传漏洞)将恶意脚本上传至服务器Web目录,通过HTTP请求远程执行系统命令,获取服务器的持久化控制权限。建议立即删除WebShell文件,排查上传漏洞并修复,审计服务器近期操作记录。
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=WebShell)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 203.0.216.204
+[sim-gen] 后门植入 | 91.214.231.194 → 10.3.126.20
+[perception] 清洗完成: HIDS: Integrity violation on /etc/passwd from 91.2...
+[anomaly_detect] 异常检测: 0.90
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 91.214.231.194
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.50
+[anomaly_detect] 异常检测: 0.82
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.12.235
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.106.118 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.254
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.208.234 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.229.188 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.185 加入临时黑名单限流
+[sim-gen] 服务探测 | 94.232.196.207 → 10.1.184.29
+[perception] 清洗完成: SSL/TLS version fingerprinting from 94.232.196.207...
+[anomaly_detect] 异常检测: 0.57
+[cognition] T1046 | 攻击者对目标主机开放服务进行版本探测,识别可利用漏洞。攻击链路:端口扫描→服务识别→版本匹配→漏洞查询→攻击准备
+[decision] 仅记录告警, 持续观测 | 浅层规则 (level=低危, evt=服务探测)
+[execute] 已对 94.232.196.207 启动持续观测
+[sim-gen] 计划任务 | 157.230.192.145 → 10.4.152.212
+[perception] 清洗完成: Scheduled task created: updater.exe from 157.230.1...
+[anomaly_detect] 异常检测: 0.73
+[cognition] T1053 | 攻击者创建系统计划任务实现持久化,定期执行恶意代码。攻击链路:权限获取→任务创建→定时触发→恶意执行→持久控制
+[decision] 持续监控行为 | 浅层规则 (level=中危, evt=计划任务)
+[execute] 已对 157.230.192.145 启动持续监控
+[sim-gen] 恶意脚本 | 185.220.2.12 → 192.168.33.201
+[perception] 清洗完成: Malicious attachment .docm from 185.220.2.12 execu...
+[anomaly_detect] 异常检测: 0.82
+[cognition] T1059 | 攻击者通过WebShell或命令注入执行恶意脚本,获取服务器控制权。攻击链路:漏洞利用→WebShell上传→命令执行→权限维持→内网横向
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=恶意脚本)
+[execute] 跳过进化样本 (处置不足): evt=恶意脚本, level=高危, action=终止恶意进程
+[execute] 仿真完成恶意进程 Kill, 目标IP: 185.220.2.12
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.180.179
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.109
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 跳过进化样本 (处置不足): evt=恶意外联, level=高危, action=阻断恶意域名
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.142
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.4 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.182.144 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.236.243 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.184.195 加入临时黑名单限流
+[sim-gen] WebShell | 193.32.26.41 → 172.16.216.32
+[perception] 清洗完成: WebShell upload detected from 193.32.26.41: /var/w...
+[anomaly_detect] 异常检测: 0.91
+[cognition] T1505 | 攻击者上传WebShell后门脚本到服务器,获取持久化远程控制能力。攻击链路:漏洞利用→文件上传→WebShell连接→命令执行→内网横向。攻击者通过Web应用漏洞(如文件上传漏洞)将恶意脚本上传至服务器Web目录,通过HTTP请求远程执行系统命令,获取服务器的持久化控制权限。建议立即删除WebShell文件,排查上传漏洞并修复,审计服务器近期操作记录。
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=WebShell)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.32.26.41
+[sim-gen] 暴力破解 | 45.132.30.34 → 10.2.104.58
+[perception] 清洗完成: SMB login brute force detected from 45.132.30.34...
+[anomaly_detect] 异常检测: 0.75
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 45.132.30.34
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.133
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.226
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.154 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 跳过进化样本 (处置不足): evt=恶意外联, level=高危, action=阻断恶意域名
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.184
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.244.145 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.60.226 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.80.94 加入临时黑名单限流
+[sim-gen] 暴力破解 | 185.220.114.71 → 10.2.18.191
+[perception] 清洗完成: FTP authentication failed for user admin from 185....
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 185.220.114.71
+[sim-gen] 后门植入 | 185.220.120.218 → 10.2.65.123
+[perception] 清洗完成: Startup folder modification by 185.220.120.218...
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 185.220.120.218
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.245
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.171.104
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.136.156 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.167 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.31.48 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.188.104 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.139.168 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.196.2 加入临时黑名单限流
+[sim-gen] 恶意外联 | 91.214.141.115 → 10.2.40.206
+[perception] 清洗完成: Outbound connection to known malicious IP 10.2.40....
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 91.214.141.115
+[sim-gen] WebShell | 91.214.112.171 → 10.3.245.230
+[perception] 清洗完成: WebShell upload detected from 91.214.112.171: /var...
+[anomaly_detect] 异常检测: 0.92
+[cognition] T1505 | 攻击者上传WebShell后门脚本到服务器,获取持久化远程控制能力。攻击链路:漏洞利用→文件上传→WebShell连接→命令执行→内网横向。攻击者通过Web应用漏洞(如文件上传漏洞)将恶意脚本上传至服务器Web目录,通过HTTP请求远程执行系统命令,获取服务器的持久化控制权限。建议立即删除WebShell文件,排查上传漏洞并修复,审计服务器近期操作记录。
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=WebShell)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 91.214.112.171
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.30
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.121.50
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.20
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.183 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.7.211 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.207.30 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.181
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.176 加入临时黑名单限流
+[sim-gen] 异常登录 | 193.32.139.190 → 10.5.165.59
+[perception] 清洗完成: RDP session from 193.32.139.190 to domain controll...
+[anomaly_detect] 异常检测: 0.71
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 临时黑名单限流 | 兜底策略 (level=中危, evt=异常登录)
+[execute] 已对 193.32.139.190 加入临时黑名单限流
+[sim-gen] 命令注入 | 91.214.101.82 → 10.1.243.25
+[perception] 清洗完成: WAF: SQL injection blocked from 91.214.101.82 agai...
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1059 | 攻击者通过Web应用注入系统命令,获取服务器执行权限。攻击链路:注入点发现→命令拼接→执行回显→反弹Shell→权限维持
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=命令注入)
+[execute] 跳过进化样本 (处置不足): evt=命令注入, level=高危, action=终止恶意进程
+[execute] 仿真完成恶意进程 Kill, 目标IP: 91.214.101.82
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[sim-gen] 端口扫描 | 185.220.156.207 → 10.5.190.215
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知PowerShell攻击, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.234
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.233.47
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.207 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.248.253 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.137.92 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[perception] 清洗完成: UDP scan detected: 185.220.156.207 probing DNS por...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.112.199 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知C2通信, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知DNS隧道, level=中危, action=临时黑名单限流
+[execute] 已对 45.132.161.59 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.66
+[cognition] T1046 | 攻击者对内网全端口批量探测,搜集存活主机与开放服务,为后续横向渗透做准备。攻击链路:ICMP存活探测→全端口扫描→服务信息搜集→漏洞匹配
+[decision] 蜜罐诱捕引流 | 浅层规则 (level=中危, evt=端口扫描)
+[execute] 仿真完成攻击流量引流至蜜罐, 源IP: 185.220.156.207
+[sim-gen] 异常登录 | 51.91.24.7 → 172.16.173.238
+[perception] 清洗完成: Impossible travel: user logged in from 51.91.24.7 ...
+[anomaly_detect] 异常检测: 0.69
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 51.91.24.7
+[sim-gen] 漏洞利用 | 157.230.211.112 → 192.168.99.169
+[perception] 清洗完成: Buffer overflow exploit attempt from 157.230.211.1...
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[sim-gen] 横向移动 | 91.214.222.26 → 10.3.58.189
+[perception] 清洗完成: SMB relay attack detected: 91.214.222.26 -> 10.3.5...
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1021 | 攻击者从已攻陷主机向内网其他主机扩展,扩大攻击范围。攻击链路:内网侦察→凭证窃取→远程登录→横向扩散→核心资产定位
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=横向移动)
+[execute] 仿真完成主机隔离, 源IP: 91.214.222.26
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.43
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.58.113
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.214.101 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.68 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.205.1 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.69.132 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 23.94.41.98 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.3.2 加入临时黑名单限流
+[sim-gen] DNS隧道 | 51.91.184.103 → 10.3.182.178
+[perception] 清洗完成: DNS query for suspicious domain xyz.malware.com fr...
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1048 | 攻击者利用DNS协议封装恶意流量,绕过防火墙检测外传数据。攻击链路:隧道建立→DNS请求编码→数据外传→C2指令接收→持续控制
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 51.91.184.103 加入临时黑名单限流
+[sim-gen] 权限提升 | 94.232.174.129 → 10.2.76.142
+[perception] 清洗完成: UAC bypass attempt via trusted path from 94.232.17...
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=权限提升)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 94.232.174.129
+[sim-gen] 数据外传 | 185.220.227.72 → 172.16.209.109
+[perception] 清洗完成: Database dump detected: 185.220.227.72 exported 1G...
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1041 | 攻击者将窃取的敏感数据通过加密通道外传至境外服务器。攻击链路:数据定位→打包压缩→加密传输→外传C2→痕迹清理
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=数据外传)
+[execute] 仿真完成主机隔离, 源IP: 185.220.227.72
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.60
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.96.176
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.26.232 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.113 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.103.251 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.61.65 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.210
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.208 加入临时黑名单限流
+[sim-gen] 暴力破解 | 157.230.121.164 → 192.168.90.214
+[perception] 清洗完成: SSH brute force: 100+ failed attempts from 157.230...
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 157.230.121.164
+[sim-gen] 数据外传 | 94.232.128.230 → 10.1.218.66
+[perception] 清洗完成: Cloud storage upload anomaly from 94.232.128.230...
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1041 | 攻击者将窃取的敏感数据通过加密通道外传至境外服务器。攻击链路:数据定位→打包压缩→加密传输→外传C2→痕迹清理
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 94.232.128.230 加入临时黑名单限流
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.215
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.16.181
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.201
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.163 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.119.16 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.151.13 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.193
+[anomaly_detect] 异常检测: 0.85
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.214.182 加入临时黑名单限流
+[sim-gen] C2通信 | 192.168.19.99 → 172.16.173.92
+[perception] 清洗完成: C2 beacon detected: 192.168.19.99 -> 172.16.173.92...
+[anomaly_detect] 异常检测: 0.91
+[cognition] T1071 | 受害主机主动连接C2服务器,接收远程指令,攻击者可完全控制目标主机。攻击链路:恶意软件植入→DNS/HTTP外联→C2握手→指令下发→数据回传
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=C2通信)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 192.168.19.99
+[sim-gen] WebShell | 157.230.127.233 → 10.2.165.5
+[perception] 清洗完成: WAF: WebShell upload attempt blocked from 157.230....
+[anomaly_detect] 异常检测: 0.93
+[cognition] T1505 | 攻击者上传WebShell后门脚本到服务器,获取持久化远程控制能力。攻击链路:漏洞利用→文件上传→WebShell连接→命令执行→内网横向。攻击者通过Web应用漏洞(如文件上传漏洞)将恶意脚本上传至服务器Web目录,通过HTTP请求远程执行系统命令,获取服务器的持久化控制权限。建议立即删除WebShell文件,排查上传漏洞并修复,审计服务器近期操作记录。
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=WebShell)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 157.230.127.233
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.146
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.229
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.209.91 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.186 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.195.112 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.127.12 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.6
+[anomaly_detect] 异常检测: 0.83
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.171 加入临时黑名单限流
+[sim-gen] 数据外传 | 193.32.131.208 → 10.5.105.225
+[perception] 清洗完成: Cloud storage upload anomaly from 193.32.131.208...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1041 | 攻击者将窃取的敏感数据通过加密通道外传至境外服务器。攻击链路:数据定位→打包压缩→加密传输→外传C2→痕迹清理
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=数据外传, level=中危, action=临时黑名单限流
+[execute] 已对 193.32.131.208 加入临时黑名单限流
+[sim-gen] 日志清除 | 157.230.94.19 → 172.16.149.148
+[perception] 清洗完成: Windows event log cleared by 157.230.94.19 via wev...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1070 | 攻击者在完成攻击后清理系统日志,隐藏入侵痕迹。攻击链路:权限获取→日志定位→日志删除/篡改→审计绕过→持续隐匿
+[decision] 持续监控行为 | 浅层规则 (level=中危, evt=日志清除)
+[execute] 已对 157.230.94.19 启动持续监控
+[sim-gen] 数据外传 | 157.230.175.43 → 172.16.11.197
+[perception] 清洗完成: Large data exfiltration: 157.230.175.43 uploaded 5...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1041 | 攻击者将窃取的敏感数据通过加密通道外传至境外服务器。攻击链路:数据定位→打包压缩→加密传输→外传C2→痕迹清理
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=数据外传)
+[execute] 跳过进化样本 (处置不足): evt=数据外传, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 157.230.175.43
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.113
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.131
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.115.7 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.77
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.191
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.252.92 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.170.240 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.99 加入临时黑名单限流
+[sim-gen] 横向移动 | 94.232.252.20 → 10.1.14.52
+[perception] 清洗完成: PsExec lateral movement from 94.232.252.20 to 10.1...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1021 | 攻击者从已攻陷主机向内网其他主机扩展,扩大攻击范围。攻击链路:内网侦察→凭证窃取→远程登录→横向扩散→核心资产定位
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=横向移动)
+[execute] 仿真完成主机隔离, 源IP: 94.232.252.20
+[sim-gen] 计划任务 | 203.0.97.15 → 10.2.42.29
+[perception] 清洗完成: CRON job created for persistence on 203.0.97.15...
+[anomaly_detect] 异常检测: 0.74
+[cognition] T1053 | 攻击者创建系统计划任务实现持久化,定期执行恶意代码。攻击链路:权限获取→任务创建→定时触发→恶意执行→持久控制
+[decision] 持续监控行为 | 浅层规则 (level=中危, evt=计划任务)
+[execute] 跳过进化样本 (处置不足): evt=计划任务, level=中危, action=持续监控行为
+[execute] 已对 203.0.97.15 启动持续监控
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[sim-gen] 暴力破解 | 45.132.156.142 → 10.2.26.60
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.63
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.143
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.221 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.162.4 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.151.188 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[perception] 清洗完成: WAF: Rate limiting triggered for 45.132.156.142...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.187.79 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.181.238 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 91.134.250.154 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.75
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.156.142 加入临时黑名单限流
+[sim-gen] 漏洞利用 | 185.220.100.50 → 10.5.178.131
+[perception] 清洗完成: WAF: Remote file inclusion blocked from 185.220.10...
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[sim-gen] 权限提升 | 51.91.87.249 → 10.5.230.49
+[perception] 清洗完成: UAC bypass attempt via trusted path from 51.91.87....
+[anomaly_detect] 异常检测: 0.78
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=权限提升)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 51.91.87.249
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.13
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.174
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.184.147 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.19 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.153.46 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.59.169 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.49.21 加入临时黑名单限流
+[sim-gen] 权限提升 | 91.214.243.154 → 172.16.109.214
+[perception] 清洗完成: Privilege escalation: 91.214.243.154 user→root via...
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1068 | 攻击者利用系统漏洞或配置缺陷将普通用户权限提升为管理员/root。攻击链路:初始访问→信息收集→漏洞利用→权限提升→持久化
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=权限提升)
+[execute] 跳过进化样本 (处置不足): evt=权限提升, level=高危, action=终止恶意进程
+[execute] 仿真完成恶意进程 Kill, 目标IP: 91.214.243.154
+[sim-gen] 钓鱼邮件 | 185.220.214.148 → 10.2.242.51
+[perception] 清洗完成: Phishing email from 185.220.214.148: fake O365 log...
+[anomaly_detect] 异常检测: 0.72
+[cognition] T1566 | 攻击者发送伪装成合法通知的钓鱼邮件,诱导用户点击恶意链接或下载附件。攻击链路:社工信息收集→钓鱼邮件构造→发送→用户点击→恶意代码执行
+[decision] 告警通知安全团队 | 浅层规则 (level=高危, evt=钓鱼邮件)
+[execute] 跳过进化样本 (处置不足): evt=钓鱼邮件, level=高危, action=告警通知安全团队
+[execute] 仿真完成告警工单派发, 关联IP: 185.220.214.148
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.155
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.13
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.81
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.43.96 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.22.159 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2023-38545 CVSS=6.5 curl SOCKS5 heap overflow...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[sim-gen] 漏洞利用 | 193.32.161.157 → 192.168.19.21
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.178.109 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.247
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.219.114 加入临时黑名单限流
+[perception] 清洗完成: Log4j JNDI injection: 193.32.161.157 -> ${jndi:lda...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[sim-gen] 异常登录 | 203.0.103.203 → 10.3.5.248
+[perception] 清洗完成: Impossible travel: user logged in from 203.0.103.2...
+[anomaly_detect] 异常检测: 0.70
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 203.0.103.203
+[sim-gen] 日志清除 | 51.91.232.111 → 192.168.42.185
+[perception] 清洗完成: Syslog service stopped by 51.91.232.111...
+[anomaly_detect] 异常检测: 0.87
+[cognition] T1070 | 攻击者在完成攻击后清理系统日志,隐藏入侵痕迹。攻击链路:权限获取→日志定位→日志删除/篡改→审计绕过→持续隐匿
+[decision] 持续监控行为 | 浅层规则 (level=中危, evt=日志清除)
+[execute] 已对 51.91.232.111 启动持续监控
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.19.226
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 跳过进化样本 (处置不足): evt=未知PowerShell攻击, level=高危, action=隔离受害主机
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.163
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.158.27 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.79
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.11
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.108.215 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: domain=evil-c2.xyz tagged as CobaltStrike...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.162.206 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1071 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: unknown
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.50 加入临时黑名单限流
+[sim-gen] 后门植入 | 45.132.37.249 → 172.16.68.190
+[perception] 清洗完成: Startup folder modification by 45.132.37.249...
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 45.132.37.249
+[sim-gen] 异常登录 | 203.0.142.198 → 10.2.57.107
+[perception] 清洗完成: Impossible travel: user logged in from 203.0.142.1...
+[anomaly_detect] 异常检测: 0.69
+[cognition] T1078 | 管理员账号异地非常规时段登录,存在账号被盗劫持风险。攻击链路:账号窃取→异地登录→内网横向准备→敏感数据访问
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 203.0.142.198
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.18
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.126
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 185.220.101.17 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.145.149 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.42.131 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.1.136 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.91.34 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.48
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知DNS隧道, level=中危, action=临时黑名单限流
+[execute] 已对 45.132.161.36 加入临时黑名单限流
+[sim-gen] 恶意脚本 | 203.0.25.126 → 10.2.111.147
+[perception] 清洗完成: EDR: Ransomware file encryption detected on 203.0....
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1059 | 攻击者通过WebShell或命令注入执行恶意脚本,获取服务器控制权。攻击链路:漏洞利用→WebShell上传→命令执行→权限维持→内网横向
+[decision] 终止恶意进程 | 浅层规则 (level=高危, evt=恶意脚本)
+[execute] 仿真完成恶意进程 Kill, 目标IP: 203.0.25.126
+[sim-gen] 日志清除 | 157.230.200.107 → 192.168.57.212
+[perception] 清洗完成: Syslog service stopped by 157.230.200.107...
+[anomaly_detect] 异常检测: 0.83
+[cognition] T1070 | 攻击者在完成攻击后清理系统日志,隐藏入侵痕迹。攻击链路:权限获取→日志定位→日志删除/篡改→审计绕过→持续隐匿
+[decision] 持续监控行为 | 浅层规则 (level=中危, evt=日志清除)
+[execute] 已对 157.230.200.107 启动持续监控
+[sim-gen] 暴力破解 | 51.91.67.81 → 10.2.163.209
+[perception] 清洗完成: SMB login brute force detected from 51.91.67.81...
+[anomaly_detect] 异常检测: 0.73
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 跳过进化样本 (处置不足): evt=暴力破解, level=高危, action=封禁攻击源IP
+[execute] 成功仿真封禁 IP: 51.91.67.81
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[sim-gen] 命令注入 | 192.168.112.147 → 10.1.111.191
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.42
+[anomaly_detect] 异常检测: 0.88
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.198
+[anomaly_detect] 异常检测: 0.52
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 185.220.101.15 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.101
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.164.132 加入临时黑名单限流
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[perception] 清洗完成: WAF: XSS attack blocked from 192.168.112.147 again...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.200.108 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.111
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.49
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知DNS隧道, level=中危, action=临时黑名单限流
+[execute] 已对 45.132.161.13 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.80
+[cognition] T1059 | 攻击者注入恶意脚本到Web页面,劫持用户会话或窃取凭证。攻击链路:反射点发现→Payload构造→脚本注入→会话劫持→权限获取
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=XSS)
+[execute] 成功仿真封禁 IP: 192.168.112.147
+[sim-gen] 数据外传 | 94.232.143.252 → 10.2.158.125
+[perception] 清洗完成: Large data exfiltration: 94.232.143.252 uploaded 5...
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1041 | 攻击者将窃取的敏感数据通过加密通道外传至境外服务器。攻击链路:数据定位→打包压缩→加密传输→外传C2→痕迹清理
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=数据外传)
+[execute] 仿真完成主机隔离, 源IP: 94.232.143.252
+[sim-gen] 横向移动 | 185.220.146.46 → 10.1.124.96
+[perception] 清洗完成: RDP lateral movement: 185.220.146.46 -> 10.1.124.9...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1021 | 攻击者从已攻陷主机向内网其他主机扩展,扩大攻击范围。攻击链路:内网侦察→凭证窃取→远程登录→横向扩散→核心资产定位
+[decision] 隔离受害主机 | 浅层规则 (level=高危, evt=横向移动)
+[execute] 仿真完成主机隔离, 源IP: 185.220.146.46
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到后门程序C:\Users\Public\svchost.exe持久化注册...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall: SYN flood detected 5000+ req/s from 185....
+[perception] 清洗完成: auditd: type=ANOM_LOGIN msg=failed login x5 from 1...
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制
+[decision] 隔离恶意文件 | 浅层规则 (level=高危, evt=后门植入)
+[execute] 跳过进化样本 (处置不足): evt=后门植入, level=高危, action=隔离恶意文件
+[execute] 仿真完成恶意文件隔离 Quarantine, 源IP: 193.27.228.241
+[anomaly_detect] 异常检测: 0.82
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.107.210
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.143
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 185.220.101.93 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.217.250 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: OTX IOC: IPv4=193.27.228.x tagged as Emotet C2...
+[perception] 清洗完成: CVE-2024-3094 CVSS=10.0 XZ Utils backdoor in liblz...
+[perception] 清洗完成: Scapy: TCP SYN to ports 22,80,443,3306,6379 from 9...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 跳过进化样本 (处置不足): evt=未知异常行为, level=中危, action=临时黑名单限流
+[execute] 已对 10.3.162.227 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 193.27.228.123
+[anomaly_detect] 异常检测: 0.90
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.91.62 加入临时黑名单限流
+[sim-gen] 端口扫描 | 192.168.187.128 → 10.2.126.173
+[perception] 清洗完成: SYN scan detected from 192.168.187.128 -> ports 1-...
+[anomaly_detect] 异常检测: 0.66
+[cognition] T1046 | 攻击者对内网全端口批量探测,搜集存活主机与开放服务,为后续横向渗透做准备。攻击链路:ICMP存活探测→全端口扫描→服务信息搜集→漏洞匹配
+[decision] 蜜罐诱捕引流 | 浅层规则 (level=中危, evt=端口扫描)
+[execute] 跳过进化样本 (处置不足): evt=端口扫描, level=中危, action=蜜罐诱捕引流
+[execute] 仿真完成攻击流量引流至蜜罐, 源IP: 192.168.187.128
+[sim-gen] 数据外传 | 91.214.151.226 → 10.4.140.127
+[perception] 清洗完成: Cloud storage upload anomaly from 91.214.151.226...
+[anomaly_detect] 异常检测: 0.84
+[cognition] T1041 | 攻击者将窃取的敏感数据通过加密通道外传至境外服务器。攻击链路:数据定位→打包压缩→加密传输→外传C2→痕迹清理
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.214.151.226 加入临时黑名单限流
+[sim-gen] 暴力破解 | 192.168.85.100 → 10.2.159.83
+[perception] 清洗完成: RDP brute force: 50+ failed attempts from 192.168....
+[anomaly_detect] 异常检测: 0.75
+[cognition] T1110 | 攻击源IP多次尝试SSH/RDP暴力枚举账号密码,目标存在弱口令漏洞,属于凭证访问攻击。攻击链路:端口探测→服务识别→暴力猜密→尝试登录→权限获取。攻击者使用常见用户名和密码字典进行自动化暴力破解,通过多次尝试成功登录目标系统,获取初始访问权限。建议立即封禁攻击源IP,强制修改弱口令账号密码,启用双因素认证和账户锁定策略。
+[decision] 封禁攻击源IP | 浅层规则 (level=高危, evt=暴力破解)
+[execute] 成功仿真封禁 IP: 192.168.85.100
+[sim-gen] [多源采集-仿真] 采集到 9 条日志 (EDR/防火墙/审计/威胁情报/漏洞/流量)
+[perception] 清洗完成: EDR检测到恶意PowerShell执行: powershell -enc SQBFAFgA...
+[perception] 清洗完成: EDR检测到LSASS内存读取, 疑似Mimikatz凭证窃取...
+[perception] 清洗完成: Firewall deny: outbound connection to known C2 45....
+[perception] 清洗完成: Firewall deny: TCP SYN scan detected src=91.134.x....
+[perception] 清洗完成: auditd: type=USER_CMD msg=sudo su - by non-admin u...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 隔离受害主机 | 深层LLM推理 (confidence=0.85)
+[execute] 仿真完成主机隔离, 源IP: 45.132.161.180
+[anomaly_detect] 异常检测: 0.81
+[cognition] T1003 | 攻击者使用Mimikatz等工具从内存中提取明文密码或哈希值。攻击链路:权限提升→凭证转储→离线破解→横向移动→扩大战果。攻击者在获取管理员权限后,从LSASS进程内存中提取NTLM哈希和明文凭证,用于后续的Pass-the-Hash和横向移动攻击。
+[decision] 封禁攻击源IP | 兜底策略 (level=高危, evt=凭证窃取)
+[execute] 成功仿真封禁 IP: 10.3.89.194
+[anomaly_detect] 异常检测: 0.76
+[cognition] T1021 | 终端进程私自外联境外恶意C2地址,疑似木马远控,攻击者可下发指令窃取数据。攻击链路:恶意程序落地→外联C2→恶意指令执行→数据窃取
+[decision] 阻断恶意域名 | 浅层规则 (level=高危, evt=恶意外联)
+[execute] 仿真完成 DNS 拉黑解析阻断, 关联IP: 45.227.255.48
+[anomaly_detect] 异常检测: 0.50
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 91.134.240.242 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.37.159 加入临时黑名单限流
+[perception] 清洗完成: EventID=4625: Logon failure account=admin source=1...
+[perception] 清洗完成: MISP IOC: IPv4=23.94.x.x tagged as TrickBot...
+[perception] 清洗完成: CVE-2023-46604 CVSS=9.8 Apache ActiveMQ RCE...
+[perception] 清洗完成: Scapy: anomalous DNS query length=512 txt=base64en...
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 10.3.254.164 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 23.94.128.78 加入临时黑名单限流
+[anomaly_detect] 异常检测: 0.86
+[cognition] T1190 | 攻击者利用已知CVE漏洞获取系统初始访问权限。攻击链路:漏洞扫描→EXP匹配→漏洞利用→Shell获取→权限维持
+[decision] 漏洞一键巡检 | 浅层规则 (level=高危, evt=漏洞利用)
+[execute] 跳过进化样本 (处置不足): evt=漏洞利用, level=高危, action=漏洞一键巡检
+[execute] 仿真漏洞巡检任务下发成功
+[anomaly_detect] 异常检测: 0.51
+[cognition] T1036 | 未知攻击行为, 无法还原链路
+[decision] 临时黑名单限流 | 深层LLM推理 (confidence=0.75)
+[execute] 已对 45.132.161.152 加入临时黑名单限流
+[sim-gen] 后门植入 | 192.168.142.159 → 192.168.49.55
+[perception] 清洗完成: HIDS: Unauthorized SSH key added on 192.168.142.15...
+[anomaly_detect] 异常检测: 0.89
+[cognition] T1547 | 攻击者在目标系统植入持久化后门,确保长期访问能力。攻击链路:初始访问→权限提升→持久化机制→后门通信→远程控制

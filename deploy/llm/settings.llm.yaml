@@ -1,0 +1,11 @@
+# ====== 切换到本地微调模型的配置覆盖 ======
+# 当 vLLM 服务启动后, 将以下配置写入 config/settings.yaml
+# 或通过测试控制台热切换 LLM 模式
+#
+# 前提: docker compose -f deploy/llm/docker-compose.llm.yml up -d 已启动
+
+LLM_API_KEY: "not-needed"
+LLM_BASE_URL: "http://localhost:8010/v1"
+LLM_MODEL_NAME: "qwen2-1.5b-security"
+LLM_PROVIDER_TYPE: "custom"
+SIMULATE_LLM: false

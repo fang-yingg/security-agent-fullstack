@@ -1,0 +1,129 @@
+services:
+  # ====== FastAPI 后端 ======
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.backend
+    image: security-agent-backend:latest
+    container_name: sa-backend
+    restart: unless-stopped
+    dns:
+      - 8.8.8.8
+      - 114.114.114.114
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "8001:8000"
+    environment:
+      - TZ=Asia/Shanghai
+      - RUN_MODE=mock
+      # LLM 服务不可用时自动降级仿真 (无 GPU / llm-server 未启动时保证认知层可用)
+      - LLM_FALLBACK_MODE=simulate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../db:/opt/security-agent/db
+      - ../model:/opt/security-agent/model
+      - ../report:/opt/security-agent/report
+      - ../sample_data:/opt/security-agent/sample_data
+      - ../config/settings.yaml:/opt/security-agent/config/settings.yaml
+      - ../data:/opt/security-agent/data
+      - agent_logs:/var/log/security-agent
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 8G
+        # GPU 支持: 需安装 NVIDIA Container Toolkit + Dockerfile 改用 cu121 索引
+        # reservations:
+        #   devices:
+        #     - driver: nvidia
+        #       count: 1
+        #       capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8000/api/health || exit 1"]
+      interval: 20s
+      timeout: 15s
+      retries: 5
+      start_period: 60s
+
+  # ====== Vue 3 前端 ======
+  # 构建上下文为项目根目录，Dockerfile 从 frontend/ 和 deploy/docker/ 分别拷贝文件
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.frontend
+    image: security-agent-frontend:latest
+    container_name: sa-frontend
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ====== 本地微调模型推理服务 (GPU 加速, 可选) ======
+  # 加载 Qwen2-1.5B-Security 微调模型, 提供 OpenAI 兼容 API
+  # 后端通过 LLM_BASE_URL=http://llm-server:8002/v1 调用
+  # GPU 推理: RTX 4060 8GB, 1.5B 模型 float16 占用 ~3GB VRAM
+  #
+  # 启动方式:
+  #   有 GPU 环境:  docker-compose --profile gpu up -d   (启动 llm-server + backend + frontend)
+  #   无 GPU 环境:  docker-compose up -d                 (仅启动 backend + frontend, LLM 自动降级仿真)
+  #   说明: 无 GPU 时 backend 的 LLM_FALLBACK_MODE=simulate 会使认知层自动使用仿真响应,
+  #         frontend 和 backend 不依赖 llm-server 即可正常运行
+  llm-server:
+    profiles: ["gpu"]  # 仅在 --profile gpu 时启动, 无 GPU 环境不启动此服务
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.llm
+    image: security-agent-llm:latest
+    container_name: sa-llm
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "8002:8002"
+    volumes:
+      - ../model:/opt/security-agent/model:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8002/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+volumes:
+  agent_logs:

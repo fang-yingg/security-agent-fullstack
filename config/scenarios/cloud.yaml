@@ -1,0 +1,64 @@
+# ====== 场景: 云服务器 (Cloud Server) ======
+# 适用环境: 公有云ECS/私有云虚拟机, 暴露公网, 远程访问为主
+# 威胁特征: 远程漏洞利用, DDoS, 暴力破解, 恶意爬虫
+# 处置策略: 高灵敏度, 侧重封禁阻断, 自动化响应
+#
+# 使用方式: SETTINGS_FILE=config/scenarios/cloud.yaml
+
+# 服务端口
+BACKEND_PORT: 8000
+
+# ====== 大模型配置 ======
+LLM_API_KEY: ""
+LLM_BASE_URL: "https://api.deepseek.com/v1"
+LLM_MODEL_NAME: "deepseek-chat"
+LLM_PROVIDER_TYPE: "deepseek"
+SIMULATE_LLM: true
+
+# 路径配置
+DB_PATH: "./db/security.db"
+MODEL_PATH: "./model/"
+SAMPLE_PATH: "./sample_data/"
+REPORT_PATH: "./report/"
+
+# ====== 场景特化参数 ======
+# 云服务器: 执行超时短(公网攻击需秒级响应), 撤销窗口短
+EXEC_TIMEOUT_SECONDS: 15.0
+ROLLBACK_WINDOW_SECONDS: 15
+EXEC_MAX_ATTEMPTS: 1
+# 云服务器: 流量大样本积累快, 阈值较低
+EVOLVE_TRAIN_THRESHOLD: 40
+EVOLVE_MIN_TRAIN_SAMPLES: 5
+EVOLVE_DAILY_TRAIN_TIME: "04:00"
+EVOLVE_SCHEDULER_CHECK_INTERVAL_SECONDS: 2.0
+# 云服务器: 日志生成频率高(模拟公网攻击流量)
+LOG_GEN_INTERVAL_MIN: 5
+LOG_GEN_INTERVAL_MAX: 10
+
+# ====== 场景元信息 ======
+SCENARIO:
+  name: "云服务器"
+  description: "公有云/私有云服务器, 侧重公网攻击防护与自动化响应"
+  network_type: "cloud"
+  # 云服务器信任网段: 内网VPC
+  trusted_subnets:
+    - "172.16.0.0/16"
+    - "10.0.0.0/8"
+  # 监控重点资产: Web服务器/API网关/数据库
+  protected_assets:
+    - "0.0.0.0:80"     # Web服务器
+    - "0.0.0.0:443"    # HTTPS
+    - "0.0.0.0:22"     # SSH
+    - "10.0.1.10:3306" # 内网数据库
+  # 云服务器高发威胁类型
+  focus_threats:
+    - "漏洞利用"
+    - "DDoS攻击"
+    - "暴力破解"
+    - "命令注入"
+    - "远程代码执行"
+    - "恶意外联"
+  # 灵敏度: 高 (公网暴露, 需快速自动响应)
+  sensitivity: "high"
+  # 处置策略: 公网攻击源直接封禁
+  default_action: "block"

@@ -1,0 +1,56 @@
+# LLaMA-Factory LoRA 微调配置
+# 基座模型: Qwen2-1.5B-Instruct | 微调方法: LoRA (rank=8, alpha=16)
+# 适配 RTX 4060 8GB 显存
+#
+# 用法:
+#   1. pip install llama-factory[torch,metrics]
+#   2. python scripts/prepare_llm_sft_data.py
+#   3. cp deploy/llm/dataset_info.json <llama-factory>/data/dataset_info.json
+#   4. cp data/llm_training/security_sft.json <llama-factory>/data/
+#   5. llamafactory-cli train deploy/llm/lora_train_config.yaml
+#   6. llamafactory-cli export deploy/llm/lora_export_config.yaml
+
+### ----------------- 模型配置 -----------------
+model_name_or_path: ./model/Qwen2-1.5B-Instruct
+trust_remote_code: true
+
+### ----------------- 微调方法 -----------------
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target: all
+
+### ----------------- 数据集配置 -----------------
+dataset: security_sft
+template: qwen
+cutoff_len: 1024
+max_samples: 1000
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### ----------------- 训练参数 (RTX 4060 8GB 优化) -----------------
+output_dir: ./saves/qwen2-1.5b-lora-security
+overwrite_output_dir: true
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+learning_rate: 5.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+logging_steps: 10
+save_steps: 100
+save_total_limit: 3
+ddp_timeout: 180000000
+
+### ----------------- 评估参数 -----------------
+val_size: 0.1
+eval_strategy: steps
+eval_steps: 50
+
+### ----------------- 精度与显存优化 -----------------
+fp16: true
+flash_attn: fa2
+gradient_checkpointing: true

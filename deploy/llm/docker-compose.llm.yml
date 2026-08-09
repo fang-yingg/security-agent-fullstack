@@ -1,0 +1,61 @@
+# vLLM 大模型推理服务 — OpenAI 兼容 API
+# 部署微调后的 Qwen2-1.5B 安全领域模型
+#
+# 前置条件:
+#   1. 已完成 LoRA 微调并导出合并模型 (merge_lora.py)
+#   2. 模型文件在 ./model/qwen2-1.5b-security/ 目录下
+#   3. 安装了 NVIDIA Container Toolkit (GPU 支持)
+#
+# 启动:
+#   docker compose -f deploy/llm/docker-compose.llm.yml up -d
+#
+# 与主服务联合启动:
+#   docker compose -f deploy/docker-compose.yml -f deploy/llm/docker-compose.llm.yml up -d
+#
+# 验证:
+#   curl http://localhost:8010/v1/models
+#   curl http://localhost:8010/v1/chat/completions \
+#     -H "Content-Type: application/json" \
+#     -d '{"model":"qwen2-1.5b-security","messages":[{"role":"user","content":"分析SSH暴力破解攻击链"}]}'
+
+services:
+  llm:
+    image: vllm/vllm-openai:latest
+    container_name: sa-llm
+    restart: unless-stopped
+    ports:
+      - "8010:8000"
+    volumes:
+      # 微调后的完整模型 (LoRA 已合并)
+      - ../../model/qwen2-1.5b-security:/models/qwen2-1.5b-security:ro
+      - /dev/shm:/dev/shm
+    environment:
+      - TZ=Asia/Shanghai
+    command:
+      - --model=/models/qwen2-1.5b-security
+      - --served-model-name=qwen2-1.5b-security
+      - --trust-remote-code
+      - --dtype=half
+      - --max-model-len=2048
+      - --gpu-memory-utilization=0.5
+      - --tensor-parallel-size=1
+      - --host=0.0.0.0
+      - --port=8000
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 16G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8000/v1/models || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    profiles:
+      - llm

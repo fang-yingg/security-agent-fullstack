@@ -1,0 +1,19 @@
+# ===== 基础运行时（必装）=====
+fastapi==0.115.6
+uvicorn==0.34.0
+websockets>=12.0
+pyyaml==6.0.1
+joblib==1.3.2
+scikit-learn==1.3.0
+openai==1.8.0
+requests==2.31.0
+numpy==1.26.0
+pandas==2.1.4
+gunicorn==21.2.0
+
+# ===== LLM 编排框架（项目书技术栈）=====
+langchain>=0.1.0
+langchain-openai>=0.1.0
+
+# ===== AI 引擎（可选，无 GPU 也可运行）=====
+torch>=2.0.0

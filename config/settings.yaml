@@ -1,0 +1,43 @@
+# ====== 通用网络安全智能体 - 全局配置 ======
+# 运行模式 (环境变量 RUN_MODE):
+#   mock  - 全仿真模式 (默认): 仿真日志 + 仿真LLM + 仿真执行
+#   semi  - 半自动模式: 变更动作仅审计，巡检/监控执行只读安全命令
+#   prod  - 生产模式: 真实日志采集 + 真实LLM + 真实防火墙命令
+
+# 服务端口 (与前端 vite.config.ts 代理一致)
+BACKEND_PORT: 8001
+
+# ====== 大模型配置 ======
+# 无 API 也可运行, 默认走仿真 (SIMULATE_LLM=true)
+LLM_API_KEY: ""
+LLM_BASE_URL: "https://api.openai.com/v1"
+LLM_MODEL_NAME: "gpt-3.5-turbo"
+LLM_PROVIDER_TYPE: "openai"
+SIMULATE_LLM: true
+
+# 路径配置
+DB_PATH: "./db/security.db"
+MODEL_PATH: "./model/"
+SAMPLE_PATH: "./sample_data/"
+REPORT_PATH: "./report/"
+
+# 业务参数
+EXEC_TIMEOUT_SECONDS: 30.0
+ROLLBACK_WINDOW_SECONDS: 30
+EXEC_MAX_ATTEMPTS: 2
+EVOLVE_TRAIN_THRESHOLD: 50
+EVOLVE_MIN_TRAIN_SAMPLES: 5
+EVOLVE_DAILY_TRAIN_TIME: "02:00"
+EVOLVE_SCHEDULER_CHECK_INTERVAL_SECONDS: 2.0
+LOG_GEN_INTERVAL_MIN: 8
+LOG_GEN_INTERVAL_MAX: 15
+
+# ====== LLM Provider API Keys ======
+LLM_PROVIDER_KEYS:
+  local: "local"
+  deepseek: ""
+  openai: ""
+  qwen: ""
+
+# ====== Admin 接口鉴权 ======
+ADMIN_API_KEY: "sk-admin-local"

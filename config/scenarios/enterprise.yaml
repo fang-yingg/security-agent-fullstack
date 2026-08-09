@@ -1,0 +1,65 @@
+# ====== 场景: 企业内网 (Enterprise Intranet) ======
+# 适用环境: 企业办公网/生产网, 终端受控, 有EDR/AD域
+# 威胁特征: 横向移动, 凭证窃取, 数据外泄, 内部威胁
+# 处置策略: 高灵敏度, 侧重隔离阻断, 快速响应
+#
+# 使用方式: SETTINGS_FILE=config/scenarios/enterprise.yaml
+
+# 服务端口
+BACKEND_PORT: 8000
+
+# ====== 大模型配置 ======
+LLM_API_KEY: ""
+LLM_BASE_URL: "https://api.deepseek.com/v1"
+LLM_MODEL_NAME: "deepseek-chat"
+LLM_PROVIDER_TYPE: "deepseek"
+SIMULATE_LLM: true
+
+# 路径配置
+DB_PATH: "./db/security.db"
+MODEL_PATH: "./model/"
+SAMPLE_PATH: "./sample_data/"
+REPORT_PATH: "./report/"
+
+# ====== 场景特化参数 ======
+# 企业内网: 执行超时适中, 撤销窗口较长(便于审计追溯)
+EXEC_TIMEOUT_SECONDS: 30.0
+ROLLBACK_WINDOW_SECONDS: 60
+EXEC_MAX_ATTEMPTS: 2
+# 企业内网: 样本质量要求高, 阈值较大
+EVOLVE_TRAIN_THRESHOLD: 80
+EVOLVE_MIN_TRAIN_SAMPLES: 10
+EVOLVE_DAILY_TRAIN_TIME: "01:00"
+EVOLVE_SCHEDULER_CHECK_INTERVAL_SECONDS: 2.0
+# 企业内网: 日志生成频率较高(模拟真实办公流量)
+LOG_GEN_INTERVAL_MIN: 6
+LOG_GEN_INTERVAL_MAX: 12
+
+# ====== 场景元信息 ======
+SCENARIO:
+  name: "企业内网"
+  description: "企业办公/生产网络, 侧重横向移动防护与数据安全"
+  network_type: "enterprise"
+  # 企业内网信任网段: 办公区/生产区/管理区
+  trusted_subnets:
+    - "192.168.1.0/24"
+    - "192.168.2.0/24"
+    - "192.168.10.0/24"
+  # 监控重点资产: 域控/文件服务器/数据库/ERP
+  protected_assets:
+    - "192.168.1.1"    # 域控制器
+    - "192.168.1.10"   # 文件服务器
+    - "192.168.2.20"   # 数据库服务器
+    - "192.168.10.50"  # ERP系统
+  # 企业内网高发威胁类型
+  focus_threats:
+    - "横向移动"
+    - "凭证窃取"
+    - "数据外泄"
+    - "权限提升"
+    - "异常登录"
+    - "后门植入"
+  # 灵敏度: 高 (企业数据价值高, 需快速响应)
+  sensitivity: "high"
+  # 处置策略: 高危立即隔离, 中危限流监控
+  default_action: "isolate"

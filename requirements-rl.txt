@@ -1,0 +1,7 @@
+# ===== RL 训练可选依赖（默认不装）=====
+# 体积较大 (~1.5GB)，仅在需要真实 PPO 训练时安装
+# 容器内启用方法: docker compose --profile rl up -d --build
+# 本机启用方法: pip install -r requirements-rl.txt
+stable-baselines3==2.0.0
+gymnasium==0.28.1
+torch==2.2.0 ; platform_system != "Darwin"

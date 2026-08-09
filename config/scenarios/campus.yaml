@@ -1,0 +1,63 @@
+# ====== 场景: 校园网 (Campus Network) ======
+# 适用环境: 高校/科研机构网络, 用户量大, 终端分散, Web服务密集
+# 威胁特征: Web攻击(XSS/SQL注入), 暴力破解, P2P滥用, 非法下载
+# 处置策略: 中等灵敏度, 侧重监控告警, 避免大面积封禁影响教学
+#
+# 使用方式: SETTINGS_FILE=config/scenarios/campus.yaml
+
+# 服务端口
+BACKEND_PORT: 8000
+
+# ====== 大模型配置 ======
+LLM_API_KEY: ""
+LLM_BASE_URL: "https://api.deepseek.com/v1"
+LLM_MODEL_NAME: "deepseek-chat"
+LLM_PROVIDER_TYPE: "deepseek"
+SIMULATE_LLM: true
+
+# 路径配置
+DB_PATH: "./db/security.db"
+MODEL_PATH: "./model/"
+SAMPLE_PATH: "./sample_data/"
+REPORT_PATH: "./report/"
+
+# ====== 场景特化参数 ======
+# 校园网: 执行超时较短(教学网络需快速响应), 撤销窗口较短
+EXEC_TIMEOUT_SECONDS: 20.0
+ROLLBACK_WINDOW_SECONDS: 20
+EXEC_MAX_ATTEMPTS: 1
+# 校园网: 样本积累较快, 阈值适中
+EVOLVE_TRAIN_THRESHOLD: 50
+EVOLVE_MIN_TRAIN_SAMPLES: 5
+EVOLVE_DAILY_TRAIN_TIME: "03:00"
+EVOLVE_SCHEDULER_CHECK_INTERVAL_SECONDS: 2.0
+# 校园网: 日志生成频率适中
+LOG_GEN_INTERVAL_MIN: 8
+LOG_GEN_INTERVAL_MAX: 15
+
+# ====== 场景元信息 (供智能体运行时感知) ======
+SCENARIO:
+  name: "校园网"
+  description: "高校/科研机构网络, 侧重Web攻击防护与教学连续性"
+  network_type: "campus"
+  # 校园网信任网段: 教学楼/实验室/办公区
+  trusted_subnets:
+    - "10.1.0.0/16"
+    - "10.2.0.0/16"
+    - "172.16.0.0/12"
+  # 监控重点资产: 教务系统/图书馆/邮件服务器
+  protected_assets:
+    - "10.1.1.10"  # 教务系统
+    - "10.1.1.20"  # 图书馆系统
+    - "10.1.1.30"  # 邮件服务器
+  # 校园网高发威胁类型
+  focus_threats:
+    - "SQL注入"
+    - "XSS"
+    - "暴力破解"
+    - "文件上传"
+    - "端口扫描"
+  # 灵敏度: 中等 (避免误封影响教学)
+  sensitivity: "medium"
+  # 处置策略: 优先监控告警, 高危才封禁
+  default_action: "monitor"

@@ -1,0 +1,17 @@
+# LLaMA-Factory LoRA 权重导出配置
+# 将 LoRA adapter 合并到基座模型, 导出完整模型用于 vLLM 部署
+#
+# 用法: llamafactory-cli export deploy/llm/lora_export_config.yaml
+
+### ----------------- 模型配置 -----------------
+model_name_or_path: ./model/Qwen2-1.5B-Instruct
+trust_remote_code: true
+adapter_name_or_path: ./saves/qwen2-1.5b-lora-security
+template: qwen
+finetuning_type: lora
+
+### ----------------- 导出配置 -----------------
+export_dir: ./model/qwen2-1.5b-security
+export_size: 4
+export_device: cpu
+export_legacy_format: false

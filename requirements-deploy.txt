@@ -1,0 +1,13 @@
+# ===== 部署专用依赖（轻量版，不含 torch/langchain）=====
+# torch 和 langchain 为懒加载，mock 模式下不需要
+fastapi==0.115.6
+uvicorn==0.34.0
+websockets>=12.0
+pyyaml==6.0.1
+joblib==1.3.2
+scikit-learn==1.3.0
+openai==1.8.0
+requests==2.31.0
+numpy==1.26.0
+pandas==2.1.4
+gunicorn==21.2.0
