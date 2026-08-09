@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from backend.core.auth import require_api_key, optional_api_key
-from backend.core.config import BACKEND_PORT, RUN_MODE, DATA_SOURCE, LLM_PROVIDER, DECISION_MODE, EXEC_MODE, MODEL_PATH
+from backend.core.config import BACKEND_PORT, RUN_MODE, DATA_SOURCE, LLM_PROVIDER, DECISION_MODE, EXEC_MODE, MODEL_PATH, BASE_DIR
 from backend.core.database import init_db
 from backend.core.log_sanitizer import SanitizingFormatter
 from backend.core.orchestrator import start_all
@@ -106,12 +106,15 @@ async def health_check() -> dict[str, object]:
 
 
 # ====== 静态前端文件托管（全栈一体部署） ======
-# 前端构建产物目录: 优先查找 frontend/dist, 兼容 Docker 容器内的 /opt/static
-_FRONTEND_DIST = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend", "dist"
-)
+# 前端构建产物目录: 优先查找 BASE_DIR/frontend/dist, 兼容 Docker 容器内的 /opt/static
+_FRONTEND_DIST = os.path.join(BASE_DIR, "frontend", "dist")
 if not os.path.exists(_FRONTEND_DIST):
     _FRONTEND_DIST = "/opt/static"  # Docker 容器内路径
+if not os.path.exists(_FRONTEND_DIST):
+    # 兜底: 使用 __file__ 推导
+    _FRONTEND_DIST = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend", "dist"
+    )
 
 if os.path.exists(_FRONTEND_DIST):
     # 挂载 /assets 静态资源目录 (JS/CSS)
